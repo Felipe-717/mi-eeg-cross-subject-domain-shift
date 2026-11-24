@@ -28,10 +28,15 @@ Para otras ubicaciones, define `OPENBMI_PROC_ROOT` como la carpeta padre de `epo
 
 ## 2. Entorno y verificación
 
+Con Python 3.11 o 3.12 ya instalado en la máquina (`python --version`), sin conda:
+
 ```bash
-conda env create -f environment.yml
-conda activate eeg
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 ```
+
+Si la máquina tiene conda, `conda env create -f environment.yml` y `conda activate eeg` instalan lo mismo. `hf` (para el paso 1) viene con `huggingface-hub`, así que en una máquina nueva el entorno se crea antes de descargar los datos.
 
 El entorno instala PyTorch 2.5.1 con CUDA 12.1, `braindecode[hub]` (necesario para cargar los pesos de LaBraM) y `baycomp`. En Linux con CUDA instala además `pip install mamba-ssm causal-conv1d`; verifica que sean compatibles con la versión de torch y CUDA instalada. `pod/preparar.sh` es la referencia del proyecto para estas dependencias; no fija versiones.
 
