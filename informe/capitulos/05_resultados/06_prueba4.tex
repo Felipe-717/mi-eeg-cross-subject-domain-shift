@@ -1,190 +1,245 @@
 \section{Prueba 4: criterios adicionales al desempeño}
 \subsection{Descripción} Se examinaron la equivalencia práctica, el costo, la estabilidad, la robustez y la interpretabilidad para complementar la exactitud. La hipótesis de equivalencia se evaluó con un margen de 0.03, sin interpretar la ausencia de significación como equivalencia.
-\subsection{Procedimiento} Se aplicó la prueba bayesiana de rangos con signo sobre las medias por sujeto de las semillas 2026, 2027 y 2028, y se comparó con TOST; el detalle y las condiciones de cómputo se presentan en la sección~\ref{sec:estadistica}. La robustez y la saliencia se evaluaron con los pesos de 44 sujetos sobre los 10 apartados, con la semilla 2026. EEGMamba se excluyó de ambos análisis por no estar disponible \texttt{mamba\_ssm} en el entorno de inferencia.
+\subsection{Procedimiento} Se aplicó la prueba bayesiana de rangos con signo sobre las medias por sujeto de las semillas 2026, 2027 y 2028, y se comparó con TOST; el detalle y las condiciones de cómputo se presentan en la sección~\ref{sec:estadistica}. La robustez y la saliencia se evaluaron con los pesos de 44 sujetos sobre los 10 apartados, con la semilla 2026. Las cuatro arquitecturas se evaluaron en esas condiciones; los resultados de EEGMamba se obtuvieron en una GPU NVIDIA A40 de RunPod con PyTorch 2.9.1.
 \subsection{Resultados y análisis}
+\label{sec:resultados-prueba4}
+Las probabilidades posteriores para los dos protocolos y la degradación se presentan en las tablas~\ref{tab:bayes-loso},~\ref{tab:bayes-intra} y~\ref{tab:bayes-degradacion}.
 \begin{table}[htbp]\centering\small
-\caption{Exactitud \loso{}: probabilidades posteriores para 54 sujetos y media de tres semillas. A y B siguen el orden del par; una decisión requiere probabilidad al menos 0.95.}
+\caption{Exactitud \loso{} en \openbmi{}: probabilidades posteriores para 54 sujetos y la media de tres semillas. A y B son, respectivamente, la primera y la segunda arquitectura de cada par; una decisión requiere probabilidad de al menos 0.95.}
+\label{tab:bayes-loso}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllll}
+\begin{tabular}{lcccl}
 \toprule
-Par A--B & P(A mejor) & P(equivalentes) & P(B mejor) & Decisión \\
+Comparación A frente a B & P(A mejor) & P(equivalentes) & P(B mejor) & Decisión \\
 \midrule
-eegnet-conformer & 0.000 & 1.000 & 0.000 & equivalentes \\
-eegnet-labram & 0.000 & 1.000 & 0.000 & equivalentes \\
-conformer-labram & 0.000 & 0.999 & 0.001 & equivalentes \\
-eegnet-eegmamba & 0.980 & 0.020 & 0.000 & A mejor \\
-conformer-eegmamba & 0.864 & 0.136 & 0.000 & indeciso \\
-labram-eegmamba & 0.983 & 0.017 & 0.000 & A mejor \\
+\eegnet{} frente a Conformer & 0.000 & 1.000 & 0.000 & equivalentes \\
+\eegnet{} frente a LaBraM & 0.000 & 1.000 & 0.000 & equivalentes \\
+Conformer frente a LaBraM & 0.000 & 0.999 & 0.001 & equivalentes \\
+\eegnet{} frente a EEGMamba & 0.980 & 0.020 & 0.000 & A mejor \\
+Conformer frente a EEGMamba & 0.864 & 0.136 & 0.000 & indeterminado \\
+LaBraM frente a EEGMamba & 0.983 & 0.017 & 0.000 & A mejor \\
 \bottomrule\end{tabular}}\end{table}
 \begin{table}[htbp]\centering\small
-\caption{Exactitud intra-sujeto: probabilidades posteriores para 54 sujetos y media de tres semillas. A y B siguen el orden del par; una decisión requiere probabilidad al menos 0.95.}
+\caption{Exactitud intra-sujeto en \openbmi{}: probabilidades posteriores para 54 sujetos y la media de tres semillas. A y B son, respectivamente, la primera y la segunda arquitectura de cada par; una decisión requiere probabilidad de al menos 0.95.}
+\label{tab:bayes-intra}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllll}
+\begin{tabular}{lcccl}
 \toprule
-Par A--B & P(A mejor) & P(equivalentes) & P(B mejor) & Decisión \\
+Comparación A frente a B & P(A mejor) & P(equivalentes) & P(B mejor) & Decisión \\
 \midrule
-eegnet-conformer & 0.811 & 0.189 & 0.000 & indeciso \\
-eegnet-labram & 0.129 & 0.012 & 0.858 & indeciso \\
-conformer-labram & 0.000 & 0.011 & 0.989 & B mejor \\
-eegnet-eegmamba & 1.000 & 0.000 & 0.000 & A mejor \\
-conformer-eegmamba & 0.310 & 0.690 & 0.000 & indeciso \\
-labram-eegmamba & 0.999 & 0.001 & 0.000 & A mejor \\
+\eegnet{} frente a Conformer & 0.811 & 0.189 & 0.000 & indeterminado \\
+\eegnet{} frente a LaBraM & 0.129 & 0.012 & 0.858 & indeterminado \\
+Conformer frente a LaBraM & 0.000 & 0.011 & 0.989 & B mejor \\
+\eegnet{} frente a EEGMamba & 1.000 & 0.000 & 0.000 & A mejor \\
+Conformer frente a EEGMamba & 0.310 & 0.690 & 0.000 & indeterminado \\
+LaBraM frente a EEGMamba & 0.999 & 0.001 & 0.000 & A mejor \\
 \bottomrule\end{tabular}}\end{table}
 \begin{table}[htbp]\centering\small
-\caption{Degradación vistos menos no vistos: probabilidades posteriores para 54 sujetos y media de tres semillas. A y B siguen el orden del par; una decisión requiere probabilidad al menos 0.95.}
+\caption{Degradación entre sujetos vistos y no vistos en \openbmi{}: probabilidades posteriores para 54 sujetos y la media de tres semillas. A y B son, respectivamente, la primera y la segunda arquitectura de cada par; una decisión requiere probabilidad de al menos 0.95 y una caída menor se consideró mejor.}
+\label{tab:bayes-degradacion}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllll}
+\begin{tabular}{lcccl}
 \toprule
-Par A--B & P(A mejor) & P(equivalentes) & P(B mejor) & Decisión \\
+Comparación A frente a B & P(A mejor) & P(equivalentes) & P(B mejor) & Decisión \\
 \midrule
-eegnet-conformer & 0.000 & 1.000 & 0.000 & equivalentes \\
-eegnet-labram & 0.028 & 0.972 & 0.000 & equivalentes \\
-conformer-labram & 0.006 & 0.994 & 0.000 & equivalentes \\
-eegnet-eegmamba & 0.000 & 1.000 & 0.000 & equivalentes \\
-conformer-eegmamba & 0.000 & 0.999 & 0.001 & equivalentes \\
-labram-eegmamba & 0.000 & 0.998 & 0.002 & equivalentes \\
+\eegnet{} frente a Conformer & 0.000 & 1.000 & 0.000 & equivalentes \\
+\eegnet{} frente a LaBraM & 0.028 & 0.972 & 0.000 & equivalentes \\
+Conformer frente a LaBraM & 0.006 & 0.994 & 0.000 & equivalentes \\
+\eegnet{} frente a EEGMamba & 0.000 & 1.000 & 0.000 & equivalentes \\
+Conformer frente a EEGMamba & 0.000 & 0.999 & 0.001 & equivalentes \\
+LaBraM frente a EEGMamba & 0.000 & 0.998 & 0.002 & equivalentes \\
 \bottomrule\end{tabular}}\end{table}
-En degradación, una caída menor se consideró mejor. Los márgenes 0.01 y 0.02 modificaron las decisiones, por lo que la equivalencia depende del margen elegido. La comparación con TOST se presenta en la sección~\ref{sec:comparacion}.
+Los márgenes 0.01 y 0.02 modificaron las decisiones, por lo que la equivalencia dependió del margen elegido. La comparación con TOST se presenta en la sección~\ref{sec:comparacion}.
 
-Para la degradación, con 54 sujetos y media de tres semillas, TOST de Wilcoxon con Holm declaró equivalencia en los seis pares para el margen 0.03, en concordancia con la prueba bayesiana. Para \eegnet{}--LaBraM, la diferencia media fue $-0.021$, el intervalo percentil de remuestreo del 90\% fue $[-0.031, -0.012]$ y $p$ ajustado fue $0.026$; este intervalo rebasa el margen, aunque TOST declara equivalencia. Con ROPE 0.01 ningún par alcanzó probabilidad de equivalencia de 0.95; con ROPE 0.02 solo \eegnet{}--Conformer la alcanzó ($0.981$).
+Para la degradación, con 54 sujetos y media de tres semillas, TOST de Wilcoxon con Holm declaró equivalencia en los seis pares para el margen 0.03, en concordancia con la prueba bayesiana. Para \eegnet{}--LaBraM, la diferencia media fue $-0.021$, el intervalo percentil de remuestreo del 90\% fue $[-0.031, -0.012]$ y $p$ ajustado fue $0.026$; este intervalo rebasó el margen, aunque TOST declaró equivalencia. Con ROPE 0.01 ningún par alcanzó probabilidad de equivalencia de 0.95; con ROPE 0.02 solo \eegnet{}--Conformer la alcanzó ($0.981$).
+Los costos de inferencia y entrenamiento se presentan en las tablas~\ref{tab:costo-inferencia} y~\ref{tab:costo-entrenamiento}.
 \begin{table}[htbp]\centering\small
-\caption{Costo de inferencia con 62 canales. Latencias medianas en ms para lote 1; memoria pico CUDA en MB para lote 64. El contador cubre las operaciones compatibles.}
+\caption{Costo de inferencia para entradas de 62 canales y 801 muestras. Las operaciones en coma flotante (FLOP) por ensayo incluyen solo las compatibles con el contador; las latencias son medianas para lote 1 y la memoria es el pico de GPU para lote 64. El tamaño en disco corresponde a los pesos guardados para 45 canales; los MB son decimales. Para EEGMamba, las operaciones, las latencias y la memoria no se midieron porque la dependencia necesaria para ejecutar el modelo no funciona en Windows; se indica con --.}
+\label{tab:costo-inferencia}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllllll}
+\begin{tabular}{lrrrrrr}
 \toprule
-Arquitectura & Parámetros & FLOP/ensayo & CPU & CUDA & Memoria & Tamaño MB \\
+Arquitectura & Parámetros & FLOP/ensayo (millones) & CPU (ms) & GPU (ms) & Memoria GPU (MB) & Disco (MB) \\
 \midrule
-eegnet & 2898 & 52715968 & 2.09 & 0.67 & 218.25 & 0.07 \\
-conformer & 710146 & 262463072 & 7.56 & 8.59 & 1019.07 & 8.37 \\
-labram & 5818138 & 3469940000 & 34.04 & 10.61 & 477.61 & 70.20 \\
-eegmamba & 3376445 & -- & -- & -- & -- & 40.40 \\
+\eegnet{} & 2\,898 & 52.7 & 2.09 & 0.67 & 218.25 & 0.07 \\
+Conformer & 710\,146 & 262.5 & 7.56 & 8.59 & 1019.07 & 8.37 \\
+LaBraM & 5\,818\,138 & 3469.9 & 34.04 & 10.61 & 477.61 & 70.20 \\
+EEGMamba & 3\,376\,445 & -- & -- & -- & -- & 40.40 \\
 \bottomrule\end{tabular}}\end{table}
-Para EEGMamba se informó el número de parámetros; las demás mediciones no estuvieron disponibles por la dependencia \texttt{mamba\_ssm}.
 \begin{table}[htbp]\centering\small
-\caption{Horas de entrenamiento: suma por ejecución, no tiempo de pared.}
+\caption{Costo de entrenamiento en \openbmi{} para los protocolos intra-sujeto y \loso{}. Las horas son la suma de los tiempos de las ejecuciones, no el tiempo de pared.}
+\label{tab:costo-entrenamiento}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllll}
+\begin{tabular}{llccr}
 \toprule
 Arquitectura & Protocolo & Semilla & GPU & Horas \\
 \midrule
-eegnet & intra & 2026 & A40 & 1.31 \\
-eegnet & intra & 2027 & A40 & 1.28 \\
-eegnet & intra & 2028 & A40 & 1.26 \\
-eegnet & \loso{} & 2026 & A40 & 6.69 \\
-eegnet & \loso{} & 2027 & L40S & 6.62 \\
-eegnet & \loso{} & 2028 & L40S & 7.26 \\
-conformer & intra & 2026 & A40 & 1.37 \\
-conformer & intra & 2027 & A40 & 1.38 \\
-conformer & intra & 2028 & A40 & 1.36 \\
-conformer & \loso{} & 2026 & A40 & 6.14 \\
-conformer & \loso{} & 2027 & L40S & 8.52 \\
-conformer & \loso{} & 2028 & L40S & 8.90 \\
-labram & intra & 2026 & A40 & 6.67 \\
-labram & intra & 2027 & L40S & 18.86 \\
-labram & intra & 2028 & L40S & 18.96 \\
-labram & \loso{} & 2026 & A40 & 21.30 \\
-labram & \loso{} & 2027 & L40S & 34.47 \\
-labram & \loso{} & 2028 & L40S & 34.22 \\
-eegmamba & intra & 2026 & A40 & 10.99 \\
-eegmamba & intra & 2027 & L40S & 5.05 \\
-eegmamba & intra & 2028 & L40S & 4.93 \\
-eegmamba & \loso{} & 2026 & A40 & 24.98 \\
-eegmamba & \loso{} & 2027 & L40S & 16.84 \\
-eegmamba & \loso{} & 2028 & L40S & 16.65 \\
+\eegnet{} & Intra-sujeto & 2026 & A40 & 1.31 \\
+\eegnet{} & Intra-sujeto & 2027 & A40 & 1.28 \\
+\eegnet{} & Intra-sujeto & 2028 & A40 & 1.26 \\
+\eegnet{} & \loso{} & 2026 & A40 & 6.69 \\
+\eegnet{} & \loso{} & 2027 & L40S & 6.62 \\
+\eegnet{} & \loso{} & 2028 & L40S & 7.26 \\
+Conformer & Intra-sujeto & 2026 & A40 & 1.37 \\
+Conformer & Intra-sujeto & 2027 & A40 & 1.38 \\
+Conformer & Intra-sujeto & 2028 & A40 & 1.36 \\
+Conformer & \loso{} & 2026 & A40 & 6.14 \\
+Conformer & \loso{} & 2027 & L40S & 8.52 \\
+Conformer & \loso{} & 2028 & L40S & 8.90 \\
+LaBraM & Intra-sujeto & 2026 & A40 & 6.67 \\
+LaBraM & Intra-sujeto & 2027 & L40S & 18.86 \\
+LaBraM & Intra-sujeto & 2028 & L40S & 18.96 \\
+LaBraM & \loso{} & 2026 & A40 & 21.30 \\
+LaBraM & \loso{} & 2027 & L40S & 34.47 \\
+LaBraM & \loso{} & 2028 & L40S & 34.22 \\
+EEGMamba & Intra-sujeto & 2026 & A40 & 10.99 \\
+EEGMamba & Intra-sujeto & 2027 & L40S & 5.05 \\
+EEGMamba & Intra-sujeto & 2028 & L40S & 4.93 \\
+EEGMamba & \loso{} & 2026 & A40 & 24.98 \\
+EEGMamba & \loso{} & 2027 & L40S & 16.84 \\
+EEGMamba & \loso{} & 2028 & L40S & 16.65 \\
 \bottomrule\end{tabular}}\end{table}
+La estabilidad entre semillas se presenta en la tabla~\ref{tab:estabilidad-semillas}.
 \begin{table}[htbp]\centering\small
-\caption{Estabilidad sobre 54 sujetos: desviación entre medias de semilla, tau de Kendall y porcentaje de signo consistente frente a EEGNet.}
+\caption{Estabilidad de la exactitud en \openbmi{} sobre 54 sujetos: desviación estándar (DE) entre medias de semilla, coeficiente tau de Kendall y porcentaje de signo consistente frente a \eegnet{}.}
+\label{tab:estabilidad-semillas}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llllll}
+\begin{tabular}{lllrrr}
 \toprule
-Protocolo & Arquitectura & Semillas & DE & Tau & Signo (\%) \\
+Protocolo & Arquitectura & Semillas & DE & $\tau$ & Signo (\%) \\
 \midrule
-within & eegnet & 2026-2027-2028 & 0.004 & 0.767 & -- \\
-within & eegnet & 2027-2028 & 0.006 & 0.746 & -- \\
-within & conformer & 2026-2027-2028 & 0.004 & 0.769 & 68.52 \\
-within & conformer & 2027-2028 & 0.000 & 0.757 & 79.63 \\
-within & labram & 2026-2027-2028 & 0.001 & 0.833 & 79.63 \\
-within & labram & 2027-2028 & 0.001 & 0.842 & 81.48 \\
-within & eegmamba & 2026-2027-2028 & 0.006 & 0.547 & 75.93 \\
-within & eegmamba & 2027-2028 & 0.005 & 0.589 & 85.19 \\
-loso & eegnet & 2026-2027-2028 & 0.002 & 0.836 & -- \\
-loso & eegnet & 2027-2028 & 0.000 & 0.816 & -- \\
-loso & conformer & 2026-2027-2028 & 0.004 & 0.786 & 50.00 \\
-loso & conformer & 2027-2028 & 0.000 & 0.756 & 66.67 \\
-loso & labram & 2026-2027-2028 & 0.002 & 0.786 & 40.74 \\
-loso & labram & 2027-2028 & 0.003 & 0.797 & 66.67 \\
-loso & eegmamba & 2026-2027-2028 & 0.001 & 0.819 & 64.81 \\
-loso & eegmamba & 2027-2028 & 0.001 & 0.814 & 74.07 \\
+Intra-sujeto & \eegnet{} & 2026-2027-2028 & 0.004 & 0.767 & -- \\
+Intra-sujeto & \eegnet{} & 2027-2028 & 0.006 & 0.746 & -- \\
+Intra-sujeto & Conformer & 2026-2027-2028 & 0.004 & 0.769 & 68.52 \\
+Intra-sujeto & Conformer & 2027-2028 & 0.000 & 0.757 & 79.63 \\
+Intra-sujeto & LaBraM & 2026-2027-2028 & 0.001 & 0.833 & 79.63 \\
+Intra-sujeto & LaBraM & 2027-2028 & 0.001 & 0.842 & 81.48 \\
+Intra-sujeto & EEGMamba & 2026-2027-2028 & 0.006 & 0.547 & 75.93 \\
+Intra-sujeto & EEGMamba & 2027-2028 & 0.005 & 0.589 & 85.19 \\
+\loso{} & \eegnet{} & 2026-2027-2028 & 0.002 & 0.836 & -- \\
+\loso{} & \eegnet{} & 2027-2028 & 0.000 & 0.816 & -- \\
+\loso{} & Conformer & 2026-2027-2028 & 0.004 & 0.786 & 50.00 \\
+\loso{} & Conformer & 2027-2028 & 0.000 & 0.756 & 66.67 \\
+\loso{} & LaBraM & 2026-2027-2028 & 0.002 & 0.786 & 40.74 \\
+\loso{} & LaBraM & 2027-2028 & 0.003 & 0.797 & 66.67 \\
+\loso{} & EEGMamba & 2026-2027-2028 & 0.001 & 0.819 & 64.81 \\
+\loso{} & EEGMamba & 2027-2028 & 0.001 & 0.814 & 74.07 \\
 \bottomrule\end{tabular}}\end{table}
+La tabla~\ref{tab:perturbaciones} presenta la caída de exactitud ante perturbaciones.
 \begin{table}[htbp]\centering\small
-\caption{Caída de exactitud e intervalo del 95\% ante perturbaciones; 10 sujetos apartados y semilla 2026.}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lllll}
+\caption{Caída de exactitud e intervalo de confianza (IC) del 95\% por remuestreo de sujetos ante perturbaciones en \openbmi{}, con 10 sujetos apartados y semilla 2026. Para la interferencia de red, el nivel es la amplitud sinusoidal relativa a la desviación estándar de la señal.}
+\label{tab:perturbaciones}
+\begin{tabular}{rcccc}
 \toprule
-Arquitectura & Perturbación & Nivel & Caída & IC 95\% \\
+Nivel & \eegnet{} & Conformer & LaBraM & EEGMamba \\
 \midrule
-conformer & canales & 0.10 & 0.036 & [0.021, 0.053] \\
-conformer & canales & 0.20 & 0.068 & [0.042, 0.097] \\
-conformer & canales & 0.30 & 0.103 & [0.066, 0.141] \\
-conformer & desplazamiento\_s & 0.10 & 0.000 & [-0.005, 0.006] \\
-conformer & desplazamiento\_s & 0.25 & 0.023 & [0.011, 0.033] \\
-conformer & desplazamiento\_s & 0.50 & 0.053 & [0.030, 0.076] \\
-conformer & escala & 0.50 & 0.039 & [0.007, 0.072] \\
-conformer & escala & 2.00 & -0.004 & [-0.018, 0.009] \\
-conformer & red & 0.10 & -0.000 & [-0.001, 0.001] \\
-conformer & red & 0.50 & -0.003 & [-0.008, 0.001] \\
-conformer & ruido\_db & 0.00 & 0.064 & [0.045, 0.084] \\
-conformer & ruido\_db & 5.00 & 0.019 & [0.006, 0.031] \\
-conformer & ruido\_db & 10.00 & 0.000 & [-0.006, 0.007] \\
-conformer & ruido\_db & 20.00 & -0.002 & [-0.005, 0.000] \\
-eegnet & canales & 0.10 & 0.047 & [0.028, 0.067] \\
-eegnet & canales & 0.20 & 0.081 & [0.050, 0.114] \\
-eegnet & canales & 0.30 & 0.118 & [0.082, 0.157] \\
-eegnet & desplazamiento\_s & 0.10 & 0.009 & [-0.000, 0.021] \\
-eegnet & desplazamiento\_s & 0.25 & 0.047 & [0.025, 0.071] \\
-eegnet & desplazamiento\_s & 0.50 & 0.080 & [0.048, 0.113] \\
-eegnet & escala & 0.50 & 0.013 & [-0.010, 0.038] \\
-eegnet & escala & 2.00 & 0.019 & [0.002, 0.036] \\
-eegnet & red & 0.10 & 0.000 & [-0.001, 0.002] \\
-eegnet & red & 0.50 & 0.005 & [-0.002, 0.012] \\
-eegnet & ruido\_db & 0.00 & 0.071 & [0.049, 0.094] \\
-eegnet & ruido\_db & 5.00 & 0.030 & [0.017, 0.044] \\
-eegnet & ruido\_db & 10.00 & 0.012 & [0.004, 0.020] \\
-eegnet & ruido\_db & 20.00 & 0.002 & [-0.001, 0.005] \\
-labram & canales & 0.10 & 0.017 & [0.009, 0.025] \\
-labram & canales & 0.20 & 0.042 & [0.027, 0.059] \\
-labram & canales & 0.30 & 0.070 & [0.047, 0.093] \\
-labram & desplazamiento\_s & 0.10 & 0.008 & [-0.002, 0.018] \\
-labram & desplazamiento\_s & 0.25 & 0.035 & [0.021, 0.048] \\
-labram & desplazamiento\_s & 0.50 & 0.082 & [0.053, 0.111] \\
-labram & escala & 0.50 & 0.003 & [-0.002, 0.007] \\
-labram & escala & 2.00 & -0.001 & [-0.004, 0.003] \\
-labram & red & 0.10 & 0.001 & [-0.000, 0.002] \\
-labram & red & 0.50 & 0.002 & [-0.001, 0.006] \\
-labram & ruido\_db & 0.00 & 0.076 & [0.054, 0.097] \\
-labram & ruido\_db & 5.00 & 0.038 & [0.026, 0.051] \\
-labram & ruido\_db & 10.00 & 0.014 & [0.006, 0.024] \\
-labram & ruido\_db & 20.00 & 0.002 & [-0.002, 0.008] \\
-\bottomrule\end{tabular}}\end{table}
+\multicolumn{5}{l}{Canales anulados (fracción)} \\
+0.10 & \makecell{0.047\\ {\scriptsize [0.028, 0.067]}} & \makecell{0.036\\ {\scriptsize [0.021, 0.053]}} & \makecell{0.017\\ {\scriptsize [0.009, 0.025]}} & \makecell{0.037\\ {\scriptsize [0.024, 0.051]}} \\
+0.20 & \makecell{0.081\\ {\scriptsize [0.050, 0.114]}} & \makecell{0.068\\ {\scriptsize [0.042, 0.097]}} & \makecell{0.042\\ {\scriptsize [0.027, 0.059]}} & \makecell{0.071\\ {\scriptsize [0.047, 0.099]}} \\
+0.30 & \makecell{0.118\\ {\scriptsize [0.082, 0.157]}} & \makecell{0.103\\ {\scriptsize [0.066, 0.141]}} & \makecell{0.070\\ {\scriptsize [0.047, 0.093]}} & \makecell{0.099\\ {\scriptsize [0.066, 0.135]}} \\
+\midrule
+\multicolumn{5}{l}{Desplazamiento temporal (s)} \\
+0.10 & \makecell{0.009\\ {\scriptsize [-0.000, 0.021]}} & \makecell{0.000\\ {\scriptsize [-0.005, 0.006]}} & \makecell{0.008\\ {\scriptsize [-0.002, 0.018]}} & \makecell{0.011\\ {\scriptsize [-0.002, 0.025]}} \\
+0.25 & \makecell{0.047\\ {\scriptsize [0.025, 0.071]}} & \makecell{0.023\\ {\scriptsize [0.011, 0.033]}} & \makecell{0.035\\ {\scriptsize [0.021, 0.048]}} & \makecell{0.061\\ {\scriptsize [0.038, 0.086]}} \\
+0.50 & \makecell{0.080\\ {\scriptsize [0.048, 0.113]}} & \makecell{0.053\\ {\scriptsize [0.030, 0.076]}} & \makecell{0.082\\ {\scriptsize [0.053, 0.111]}} & \makecell{0.086\\ {\scriptsize [0.054, 0.119]}} \\
+\midrule
+\multicolumn{5}{l}{Escala de amplitud (factor)} \\
+0.50 & \makecell{0.013\\ {\scriptsize [-0.010, 0.038]}} & \makecell{0.039\\ {\scriptsize [0.007, 0.072]}} & \makecell{0.003\\ {\scriptsize [-0.002, 0.007]}} & \makecell{0.001\\ {\scriptsize [-0.005, 0.009]}} \\
+2.00 & \makecell{0.019\\ {\scriptsize [0.002, 0.036]}} & \makecell{-0.004\\ {\scriptsize [-0.018, 0.009]}} & \makecell{-0.001\\ {\scriptsize [-0.004, 0.003]}} & \makecell{0.008\\ {\scriptsize [-0.002, 0.018]}} \\
+\midrule
+\multicolumn{5}{l}{Interferencia de red (60 Hz; amplitud relativa)} \\
+0.10 & \makecell{0.000\\ {\scriptsize [-0.001, 0.002]}} & \makecell{-0.000\\ {\scriptsize [-0.001, 0.001]}} & \makecell{0.001\\ {\scriptsize [-0.000, 0.002]}} & \makecell{0.001\\ {\scriptsize [-0.001, 0.002]}} \\
+0.50 & \makecell{0.005\\ {\scriptsize [-0.002, 0.012]}} & \makecell{-0.003\\ {\scriptsize [-0.008, 0.001]}} & \makecell{0.002\\ {\scriptsize [-0.001, 0.006]}} & \makecell{0.003\\ {\scriptsize [-0.001, 0.006]}} \\
+\midrule
+\multicolumn{5}{l}{Ruido gaussiano (dB de SNR)} \\
+0.00 & \makecell{0.071\\ {\scriptsize [0.049, 0.094]}} & \makecell{0.064\\ {\scriptsize [0.045, 0.084]}} & \makecell{0.076\\ {\scriptsize [0.054, 0.097]}} & \makecell{0.034\\ {\scriptsize [0.021, 0.044]}} \\
+5.00 & \makecell{0.030\\ {\scriptsize [0.017, 0.044]}} & \makecell{0.019\\ {\scriptsize [0.006, 0.031]}} & \makecell{0.038\\ {\scriptsize [0.026, 0.051]}} & \makecell{0.016\\ {\scriptsize [0.007, 0.024]}} \\
+10.00 & \makecell{0.012\\ {\scriptsize [0.004, 0.020]}} & \makecell{0.000\\ {\scriptsize [-0.006, 0.007]}} & \makecell{0.014\\ {\scriptsize [0.006, 0.024]}} & \makecell{0.007\\ {\scriptsize [0.001, 0.012]}} \\
+20.00 & \makecell{0.002\\ {\scriptsize [-0.001, 0.005]}} & \makecell{-0.002\\ {\scriptsize [-0.005, 0.000]}} & \makecell{0.002\\ {\scriptsize [-0.002, 0.008]}} & \makecell{0.001\\ {\scriptsize [-0.001, 0.004]}} \\
+\bottomrule\end{tabular}\end{table}
+Los índices de lateralización se presentan en la tabla~\ref{tab:lateralizacion}.
 \begin{table}[htbp]\centering\small
-\caption{Índices de lateralización para 10 sujetos apartados y semilla 2026.}
+\caption{Índices de lateralización de la saliencia por clase en \openbmi{}, para 10 sujetos apartados y semilla 2026.}
+\label{tab:lateralizacion}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llll}
+\begin{tabular}{llrr}
 \toprule
-Arquitectura & Clase & C3/C4 & Vecindad \\
+Arquitectura & Clase & Índice C3/C4 & Índice de vecindad \\
 \midrule
-eegnet & izquierda & -0.086 & 0.045 \\
-eegnet & derecha & -0.001 & 0.127 \\
-conformer & izquierda & -0.005 & 0.065 \\
-conformer & derecha & -0.021 & 0.077 \\
-labram & izquierda & -0.004 & -0.006 \\
-labram & derecha & 0.067 & 0.061 \\
+\eegnet{} & izquierda & -0.086 & 0.045 \\
+\eegnet{} & derecha & -0.001 & 0.127 \\
+Conformer & izquierda & -0.005 & 0.065 \\
+Conformer & derecha & -0.021 & 0.077 \\
+EEGMamba & izquierda & -0.002 & 0.069 \\
+EEGMamba & derecha & 0.061 & 0.128 \\
+LaBraM & izquierda & -0.004 & -0.006 \\
+LaBraM & derecha & 0.067 & 0.061 \\
 \bottomrule\end{tabular}}\end{table}
-No se observó un patrón contralateral uniforme. Los mapas describen sensibilidad de los modelos y no establecen causalidad. La eficiencia de datos se examinó mediante la calibración de la subsección~\ref{sec:fewshot}.
-\begin{figure}[htbp]\centering\includegraphics[width=0.65\textwidth]{figuras/interp_conformer_derecha.pdf}\caption{Sensibilidad espacial o filtros: interp conformer derecha; 10 sujetos apartados, semilla 2026.}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=0.65\textwidth]{figuras/interp_conformer_izquierda.pdf}\caption{Sensibilidad espacial o filtros: interp conformer izquierda; 10 sujetos apartados, semilla 2026.}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=0.65\textwidth]{figuras/interp_eegnet_derecha.pdf}\caption{Sensibilidad espacial o filtros: interp eegnet derecha; 10 sujetos apartados, semilla 2026.}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=0.65\textwidth]{figuras/interp_eegnet_filtros.pdf}\caption{Sensibilidad espacial o filtros: interp eegnet filtros; 10 sujetos apartados, semilla 2026.}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=0.65\textwidth]{figuras/interp_eegnet_izquierda.pdf}\caption{Sensibilidad espacial o filtros: interp eegnet izquierda; 10 sujetos apartados, semilla 2026.}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=0.65\textwidth]{figuras/interp_labram_derecha.pdf}\caption{Sensibilidad espacial o filtros: interp labram derecha; 10 sujetos apartados, semilla 2026.}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=0.65\textwidth]{figuras/interp_labram_izquierda.pdf}\caption{Sensibilidad espacial o filtros: interp labram izquierda; 10 sujetos apartados, semilla 2026.}\end{figure}
+En EEGMamba, la mayor caída observada correspondió a la anulación de canales. Estas comparaciones entre arquitecturas fueron descriptivas y se limitaron a una semilla. Los índices C3/C4 de EEGMamba no demostraron por sí solos lateralización contralateral. No se observó un patrón contralateral uniforme. Los mapas de la figura~\ref{fig:saliencia-arquitecturas} describieron sensibilidad de los modelos y no establecieron causalidad. Los filtros espaciales de \eegnet{} se muestran en la figura~\ref{fig:filtros-eegnet}. La eficiencia de datos se examinó mediante la calibración de la subsección~\ref{sec:fewshot}.
+\begin{figure}[p]
+\centering
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[trim=0 0 0 25bp,clip,width=\textwidth]{figuras/interp_eegnet_izquierda.pdf}
+\caption{\eegnet{}, izquierda}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[trim=0 0 0 25bp,clip,width=\textwidth]{figuras/interp_eegnet_derecha.pdf}
+\caption{\eegnet{}, derecha}
+\end{subfigure}
+\par\smallskip
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[trim=0 0 0 25bp,clip,width=\textwidth]{figuras/interp_conformer_izquierda.pdf}
+\caption{Conformer, izquierda}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[trim=0 0 0 25bp,clip,width=\textwidth]{figuras/interp_conformer_derecha.pdf}
+\caption{Conformer, derecha}
+\end{subfigure}
+
+\caption{Mapas de saliencia espacial por arquitectura y clase en \openbmi{}. La saliencia se calculó como el gradiente absoluto del logit de la clase real respecto a la entrada normalizada, para 10 sujetos apartados y la semilla 2026.}
+\label{fig:saliencia-arquitecturas}
+\end{figure}
+
+\begin{figure}[p]
+\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[trim=0 0 0 25bp,clip,width=\textwidth]{figuras/interp_labram_izquierda.pdf}
+\caption{LaBraM, izquierda}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[trim=0 0 0 25bp,clip,width=\textwidth]{figuras/interp_labram_derecha.pdf}
+\caption{LaBraM, derecha}
+\end{subfigure}
+\par\smallskip
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[trim=0 0 0 20bp,clip,width=\textwidth]{figuras/interp_eegmamba_izquierda.pdf}
+\caption{EEGMamba, izquierda}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[trim=0 0 0 20bp,clip,width=\textwidth]{figuras/interp_eegmamba_derecha.pdf}
+\caption{EEGMamba, derecha}
+\end{subfigure}
+\par\smallskip
+\caption[]{(Continuación.) Mapas de saliencia espacial por arquitectura y clase en \openbmi{}. La saliencia se calculó como el gradiente absoluto del logit de la clase real respecto a la entrada normalizada, para 10 sujetos apartados y la semilla 2026.}
+\label{fig:saliencia-arquitecturas-cont}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[trim=0 0 0 22bp,clip,width=0.65\textwidth]{figuras/interp_eegnet_filtros.pdf}
+\caption{Filtros espaciales aprendidos por \eegnet{} en \openbmi{}, con la semilla 2026.}
+\label{fig:filtros-eegnet}
+\end{figure}

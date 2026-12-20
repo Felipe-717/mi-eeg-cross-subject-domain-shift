@@ -7,6 +7,31 @@ El trabajo se organizó en cuatro fases, una por objetivo específico. El códig
 resultados por sujeto y por \textit{fold} y la fuente de este documento están disponibles en
 \cite{ayala2026repo}; su contenido se describe en el Anexo~\ref{anx:repositorio}.
 
+La figura~\ref{fig:fases} presenta las cuatro fases del trabajo. La fase 1 seleccionó los conjuntos de datos mediante criterios de inclusión (sección~\ref{sec:fase1}). La fase 2 definió el flujo de preprocesamiento común a todas las arquitecturas (sección~\ref{sec:fase2}). La fase 3 implementó las cuatro arquitecturas y sus representaciones de entrada (sección~\ref{sec:fase3}). La fase 4 estableció los protocolos de evaluación intra-sujeto, \loso{} y de transferencia externa, junto con los indicadores de degradación y el análisis estadístico (sección~\ref{sec:fase4}). Las fases 1 y 2 se describen en este capítulo y las fases 3 y 4 en el capítulo~\ref{cap:metodologia-modelos}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  fase/.style={draw, rounded corners=2pt, fill=gray!10, minimum height=1.9cm,
+               text width=3.1cm, align=center},
+  fl/.style={-{Latex[length=2mm]}, semithick}
+]
+\node[fase] (f1) {\textbf{Fase 1}\\[2pt]Selección de datos};
+\node[fase, right=0.5cm of f1] (f2) {\textbf{Fase 2}\\[2pt]Preprocesamiento};
+\node[fase, right=0.5cm of f2] (f3) {\textbf{Fase 3}\\[2pt]Arquitecturas e implementación};
+\node[fase, right=0.5cm of f3] (f4) {\textbf{Fase 4}\\[2pt]Protocolo de evaluación};
+\foreach \a/\b in {f1/f2,f2/f3,f3/f4}
+  \draw[fl] (\a) -- (\b);
+\draw[semithick] ([yshift=-0.35cm]f1.south west) -- ([yshift=-0.35cm]f2.south east)
+  node[midway, below=2pt, font=\scriptsize] {Capítulo 3};
+\draw[semithick] ([yshift=-0.35cm]f3.south west) -- ([yshift=-0.35cm]f4.south east)
+  node[midway, below=2pt, font=\scriptsize] {Capítulo 4};
+\end{tikzpicture}
+\caption{Fases del trabajo y capítulo en que se describe cada una.}
+\label{fig:fases}
+\end{figure}
+
 En este capítulo se compararon conjuntos públicos de electroencefalografía (EEG) mediante criterios de inclusión para seleccionar los conjuntos principal y externo. Los registros seleccionados se filtraron, limpiaron y segmentaron para obtener las entradas de los modelos, cuyo flujo se presenta en la figura~\ref{fig:pipeline}. También se documentaron la plataforma de cómputo y el software empleados en los protocolos de evaluación.
 
 
@@ -18,4 +43,5 @@ En este capítulo se compararon conjuntos públicos de electroencefalografía (E
   \item La selección identificó a \openbmi{} como conjunto principal, con 54 sujetos y 400 ensayos por sujeto, y a WBCIC-SHU como conjunto externo independiente, con 51 participantes.
   \item Se conservaron los 62 canales de \openbmi{} y, para la validación externa, los 45 comunes a ambos montajes, sin selección previa por desempeño.
   \item La verificación de lectura con CSP y LDA obtuvo 0.714 y 0.730 en las dos sesiones de \openbmi{}, frente a 0.701 y 0.722 publicados; el contraste no valida la cadena de preprocesamiento empleada en los modelos.
+  \item Se compararon metodológicamente filtros FIR e IIR para las bandas mu, beta y mu más beta, además de caracterizar sus respuestas de magnitud.
 \end{itemize}

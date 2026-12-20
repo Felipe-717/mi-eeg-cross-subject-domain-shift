@@ -1,0 +1,30 @@
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model labram --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta --lr 1.0e-4 --batch 32
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: labram | cfg_hash: aad8ea7882e6 | cudnn.benchmark=False
+  worker 0: 7 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta__w0.log
+  worker 1: 7 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta__w1.log
+  worker 2: 7 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta__w2.log
+  worker 3: 7 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta__w3.log
+  worker 4: 7 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta__w4.log
+  worker 5: 7 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta__w5.log
+  worker 6: 6 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta__w6.log
+  worker 7: 6 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta__w7.log
+
+8 shards + base -> baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta.csv: 1080 filas leidas, 1080 tras deduplicar por run_id
+  filas por semilla: {2026: 1080}
+8 shards + base -> baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_epochs_cache_ica_mubeta.csv: 53078 filas leidas, 53078 tras deduplicar por run_id
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model eegmamba --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta --lr 1.0e-3 --batch 32
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegmamba | cfg_hash: eabca26d5bdf | cudnn.benchmark=False
+  worker 0: 7 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta__w0.log
+  worker 1: 7 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta__w1.log
+  worker 2: 7 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta__w2.log
+  worker 3: 7 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta__w3.log
+  worker 4: 7 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta__w4.log
+  worker 5: 7 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta__w5.log
+  worker 6: 6 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta__w6.log
+  worker 7: 6 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta__w7.log
+
+8 shards + base -> baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta.csv: 1080 filas leidas, 1080 tras deduplicar por run_id
+  filas por semilla: {2026: 1080}
+8 shards + base -> baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_epochs_cache_ica_mubeta.csv: 49016 filas leidas, 49016 tras deduplicar por run_id

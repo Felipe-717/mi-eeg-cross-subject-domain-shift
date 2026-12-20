@@ -1,0 +1,19 @@
+
+/root/ws/venv/bin/python scripts/construir_variantes.py --origen /root/ws/tesis/data/processed/openbmi/epochs_cache_ica --destino /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta --tipo banda --banda 8 30
+/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta: 54 sujetos escritos ahora, 54 en total
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model labram --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta --lr 1.0e-4 --batch 32 --subjects sub-01 --max-epochs 2 --variante smokemubeta
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: labram | cfg_hash: e282af4abb2a | cudnn.benchmark=False
+  worker 0: 1 unidades -> /root/ws/tesis/logs/baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_vsmokemubeta_epochs_cache_ica_mubeta__w0.log
+
+1 shards + base -> baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_vsmokemubeta_epochs_cache_ica_mubeta.csv: 20 filas leidas, 20 tras deduplicar por run_id
+  filas por semilla: {2026: 20}
+1 shards + base -> baseline_labram_within_completo_global_porsesion_full_uv1_lr0.0001_vsmokemubeta_epochs_cache_ica_mubeta.csv: 40 filas leidas, 40 tras deduplicar por run_id
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model eegmamba --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta --lr 1.0e-3 --batch 32 --subjects sub-01 --max-epochs 2 --variante smokemubeta
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegmamba | cfg_hash: fd8b28f2e4b2 | cudnn.benchmark=False
+  worker 0: 1 unidades -> /root/ws/tesis/logs/baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_vsmokemubeta_epochs_cache_ica_mubeta__w0.log
+
+1 shards + base -> baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_vsmokemubeta_epochs_cache_ica_mubeta.csv: 20 filas leidas, 20 tras deduplicar por run_id
+  filas por semilla: {2026: 20}
+1 shards + base -> baseline_eegmamba_within_completo_global_porsesion_flatten_uv1_lr0.001_vsmokemubeta_epochs_cache_ica_mubeta.csv: 40 filas leidas, 40 tras deduplicar por run_id

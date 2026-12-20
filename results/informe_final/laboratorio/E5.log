@@ -1,0 +1,28 @@
+
+/root/ws/venv/bin/python scripts/informe_robustez.py --arq eegmamba --salida /root/ws/tesis/results/informe_final/laboratorio/eegmamba
+eegmamba: error limpio maximo 0.000000
+eegmamba: sub-04 terminado
+eegmamba: sub-07 terminado
+eegmamba: sub-13 terminado
+eegmamba: sub-17 terminado
+eegmamba: sub-30 terminado
+eegmamba: sub-34 terminado
+eegmamba: sub-36 terminado
+eegmamba: sub-47 terminado
+eegmamba: sub-51 terminado
+eegmamba: sub-52 terminado
+Una semilla de entrenamiento (2026), 10 sujetos; IC de caida por bootstrap de sujetos.
+
+/root/ws/venv/bin/python scripts/informe_interpretabilidad.py --arq eegmamba --salida /root/ws/tesis/results/informe_final/laboratorio/eegmamba
+eegmamba: error limpio maximo 0.000000
+eegmamba: sub-04 terminado
+eegmamba: sub-07 terminado
+eegmamba: sub-13 terminado
+eegmamba: sub-17 terminado
+eegmamba: sub-30 terminado
+eegmamba: sub-34 terminado
+eegmamba: sub-36 terminado
+eegmamba: sub-47 terminado
+eegmamba: sub-51 terminado
+eegmamba: sub-52 terminado
+Saliencia: gradiente absoluto del logit de la clase real respecto a la entrada normalizada; semilla 2026, 10 sujetos.

@@ -19,11 +19,11 @@ de onda continua y las otras dos la fragmentan en parches de un segundo. Las dim
 se indican, $62$ canales por $801$ muestras, son las de los protocolos sobre \openbmi{}; en
 el capítulo~\ref{cap:validacion-externa} la entrada tiene los $45$ canales comunes a los
 dos conjuntos, y el número de parámetros de la capa que depende de los canales cambia en
-consecuencia.
+consecuencia. Los esquemas de las cuatro arquitecturas se presentan en las figuras~\ref{fig:arq-eegnet} a~\ref{fig:arq-eegmamba}.
 
 \subsubsection{\eegnet{}: convolución separable sobre la señal continua}
 
-\eegnet{} \cite{lawhern2018}, en la implementación de \texttt{braindecode} 1.6.1
+\eegnet{} \cite{lawhern2018}, en la implementación de braindecode 1.6.1
 \cite{schirrmeister2017} con sus hiperparámetros por defecto, consume el tensor $(C \times T) = (62 \times 801)$ sin ninguna transformación intermedia.
 Su primer bloque aplica convoluciones \emph{temporales}, cuyos núcleos actúan como filtros
 de banda aprendidos; el segundo aplica una convolución \emph{en profundidad} sobre el eje
@@ -35,27 +35,29 @@ tiene $2\,898$ parámetros, de dos a algo más de tres órdenes de magnitud meno
 
 \begin{figure}[H]
 \centering
+\resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[
   font=\scriptsize,
   b/.style={draw, rounded corners=2pt, minimum height=0.7cm, align=center, fill=blue!8},
   fl/.style={-{Latex[length=1.6mm]}, semithick}, x=1cm, y=1cm
 ]
 \node[b, minimum width=1.9cm] (in) at (0,0) {$62 \times 801$\\señal continua};
-\node[b, minimum width=2.0cm] (t)  at (2.6,0) {conv.\ temporal\\(filtros de banda)};
-\node[b, minimum width=2.0cm] (e)  at (5.3,0) {conv.\ en profundidad\\(filtros espaciales)};
-\node[b, minimum width=1.9cm] (sp) at (7.9,0) {conv.\ separable\\+ promediado};
-\node[b, minimum width=1.2cm, fill=orange!18] (o) at (10.0,0) {lineal\\2 clases};
+\node[b, text width=2.9cm] (t)  at (3.1,0) {conv.\ temporal\\(filtros de banda)};
+\node[b, text width=2.9cm] (e)  at (6.5,0) {conv.\ en profundidad\\(filtros espaciales)};
+\node[b, text width=2.9cm] (sp) at (9.9,0) {conv.\ separable\\+ promediado};
+\node[b, minimum width=1.2cm, fill=orange!18] (o) at (12.6,0) {lineal\\2 clases};
 \foreach \a/\bb in {in/t,t/e,e/sp,sp/o} \draw[fl] (\a) -- (\bb);
-\end{tikzpicture}
-\caption{\eegnet{}. Opera sobre la señal continua; separa el filtrado temporal del
-espacial, en ese orden.}
+\end{tikzpicture}}
+\caption{Esquema de la arquitectura \eegnet{} y de su representación de entrada para los datos de \openbmi{}. Opera sobre la señal continua; separa el filtrado temporal del espacial, en ese orden.}
 \label{fig:arq-eegnet}
 \end{figure}
+
+
 
 \subsubsection{Conformer: convolución seguida de atención}
 
 El EEG-Conformer \cite{song2023conformer}, también en la implementación de
-\texttt{braindecode} con sus hiperparámetros por defecto, recibe el mismo tensor
+braindecode con sus hiperparámetros por defecto, recibe el mismo tensor
 $(62 \times 801)$ que \eegnet{} y no necesita adaptador. Un bloque
 convolucional inicial, temporal y después espacial, transforma la señal en una secuencia de
 vectores o \emph{tokens}; sobre esa secuencia actúa un codificador con autoatención, que
@@ -65,6 +67,7 @@ parámetros (figura~\ref{fig:arq-conformer}).
 
 \begin{figure}[H]
 \centering
+\resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[
   font=\scriptsize,
   b/.style={draw, rounded corners=2pt, minimum height=0.7cm, align=center, fill=blue!8},
@@ -76,11 +79,13 @@ parámetros (figura~\ref{fig:arq-conformer}).
 \node[b, minimum width=2.1cm] (at) at (8.2,0) {autoatención\\(global)};
 \node[b, minimum width=1.2cm, fill=orange!18] (o) at (10.4,0) {MLP\\2 clases};
 \foreach \a/\bb in {in/c,c/tk,tk/at,at/o} \draw[fl] (\a) -- (\bb);
-\end{tikzpicture}
-\caption{Conformer. La convolución construye los \emph{tokens} y la autoatención los
+\end{tikzpicture}}
+\caption{Esquema de la arquitectura Conformer y de su representación de entrada para los datos de \openbmi{}. La convolución construye los \emph{tokens} y la autoatención los
 relaciona entre sí sin restricción de distancia temporal.}
 \label{fig:arq-conformer}
 \end{figure}
+
+
 
 \subsubsection{LaBraM: parches de un segundo con identidad de canal}
 
@@ -94,19 +99,12 @@ de índices se toma de un vocabulario de $128$ posiciones de electrodo, que incl
 posiciones de los sistemas 10-10 y 10-05, y es lo que permite aplicar el
 modelo a montajes distintos. Un codificador \emph{transformer} procesa el conjunto de
 parches. Se emplea la variante Base, $5\,818\,138$ parámetros, con ajuste fino completo,
-partiendo de los pesos distribuidos en \texttt{braindecode/labram-pretrained}
+partiendo de los pesos distribuidos en la distribución de pesos preentrenados de braindecode
 (figura~\ref{fig:arq-labram}).
-
-Tres decisiones de esta adaptación se apartan del procedimiento con que se preentrenó el
-modelo y condicionan su evaluación. La señal se le entrega normalizada por canal
-(\textit{z-score}), igual que a las demás arquitecturas, y no en microvoltios divididos por
-$100$ como en el preentrenamiento. El \emph{embedding} temporal preentrenado, de $16$
-posiciones, se interpola a las $5$ que exige la ventana de $4$\,s. La capa de clasificación
-se reinicia, y el ajuste fino usa una tasa de aprendizaje uniforme de $10^{-4}$, sin el
-decaimiento por capa del procedimiento original.
 
 \begin{figure}[H]
 \centering
+\resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[
   font=\scriptsize,
   b/.style={draw, rounded corners=2pt, minimum height=0.7cm, align=center, fill=blue!8},
@@ -122,15 +120,25 @@ decaimiento por capa del procedimiento original.
   {índices de canal\\(vocabulario de 128)};
 \foreach \a/\bb in {in/pa,pa/em,em/tr,tr/o} \draw[fl] (\a) -- (\bb);
 \draw[fl] (ch) -- (em);
-\end{tikzpicture}
-\caption{LaBraM. Único modelo cuya entrada incluye la identidad del electrodo junto a la señal, lo
+\end{tikzpicture}}
+\caption{Esquema de la arquitectura LaBraM y de su representación de entrada para los datos de \openbmi{}. Es el único modelo cuya entrada incluye la identidad del electrodo junto a la señal, lo
 que le permite operar sobre montajes distintos del de preentrenamiento.}
 \label{fig:arq-labram}
 \end{figure}
 
+Tres decisiones de esta adaptación se apartan del procedimiento con que se preentrenó el
+modelo y condicionan su evaluación. La señal se le entrega normalizada por canal
+(\textit{z-score}), igual que a las demás arquitecturas, y no en microvoltios divididos por
+$100$ como en el preentrenamiento. El \emph{embedding} temporal preentrenado, de $16$
+posiciones, se interpola a las $5$ que exige la ventana de $4$\,s. La capa de clasificación
+se reinicia, y el ajuste fino usa una tasa de aprendizaje uniforme de $10^{-4}$, sin el
+decaimiento por capa del procedimiento original.
+
+
+
 \subsubsection{EEGMamba: espacio de estados sobre parches, con rama espectral}
 
-Se emplea la implementación pública de EEGMamba \cite{wang2025eegmamba} como arquitectura de espacio de estados entrenada desde cero. Fragmenta la ventana en los mismos $4$
+Se emplea la implementación pública de EEGMamba \cite{wang2025eegmamba} como arquitectura de espacio de estados entrenada desde cero. La arquitectura fragmenta la ventana en los mismos $4$
 parches de $200$ muestras. Cada parche se codifica
 por dos vías que se suman: una \emph{temporal}, una convolución de $25$ filtros de
 longitud $49$ y paso $25$, y una
@@ -147,6 +155,7 @@ tiene $3\,376\,445$ parámetros y se entrena desde cero
 
 \begin{figure}[H]
 \centering
+\resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[
   font=\scriptsize,
   b/.style={draw, rounded corners=2pt, minimum height=0.7cm, align=center, fill=blue!8},
@@ -166,13 +175,16 @@ tiene $3\,376\,445$ parámetros y se entrena desde cero
 \draw[fl] (ff) -| (mm);
 \draw[fl] (mm) -- (o);
 \node[font=\scriptsize] at (6.6,0) {$+$};
-\end{tikzpicture}
-\caption{EEGMamba. Suma una codificación temporal y una espectral de cada parche, y procesa
+\end{tikzpicture}}
+\caption{Esquema de la arquitectura EEGMamba y de su representación de entrada para los datos de \openbmi{}. Suma una codificación temporal y una espectral de cada parche, y procesa
 la secuencia con bloques de espacio de estados en ambos sentidos.}
 \label{fig:arq-eegmamba}
 \end{figure}
 
-Resumiendo el contraste que importa para la comparación: \eegnet{} y el Conformer operan
+
+
+
+En la comparación de las representaciones de entrada, \eegnet{} y el Conformer operan
 sobre la señal continua, mientras que LaBraM y EEGMamba la fragmentan en parches de un
 segundo. LaBraM es el único cuya entrada incluye la identidad del electrodo y el único preentrenado;
 EEGMamba es el único cuya entrada incluye una representación en frecuencia explícita. Ninguna de las
@@ -200,8 +212,8 @@ las ejecuciones \loso{} se detienen entre las épocas $30$ y $146$, la tasa de a
 decae poco antes de la parada en la mayoría de ellas: conserva el $97$\,\% de su valor en la
 época $30$ y el $19$\,\% en la $146$. El cómputo no es determinista bit a bit (cuDNN sin modo determinista y precisión
 mixta), así que repetir una ejecución con la misma semilla puede variar en los últimos
-decimales. Las versiones empleadas son \texttt{braindecode} 1.6.1, MNE-Python 1.12.1,
-\texttt{mne-icalabel} 0.9.0 y MOABB 1.5.0 \cite{jayaram2018moabb}. Las ejecuciones se
+decimales. Las versiones empleadas son braindecode 1.6.1, MNE-Python 1.12.1,
+MNE-ICALabel 0.9.0 y MOABB 1.5.0 \cite{jayaram2018moabb}. Las ejecuciones se
 agrupan en dos regímenes de entrenamiento. El \emph{primer régimen} reúne las ejecuciones
 previas (unidad de procesamiento gráfico (GPU) NVIDIA A40; recorte de la norma del gradiente solo en EEGMamba); el
 \emph{segundo régimen}, las posteriores (GPU NVIDIA L40S; recorte a $1.0$ en las cuatro
@@ -218,7 +230,7 @@ $1.0$. La transferencia de la semilla $2026$ también lo llevó, aunque se entre
 (\textit{hash}) que permite comprobar si el recorte estuvo activo.
 
 El recorte se usa en el segundo régimen porque los núcleos de espacio de estados de EEGMamba
-saturan el rango de \texttt{float16} y divergen sin él, y es una técnica descrita para los
+saturan el rango de formato de coma flotante de 16 bits y divergen sin él, y es una técnica descrita para los
 gradientes explosivos \cite{pascanu2013difficulty}; aplicarlo a las cuatro arquitecturas
 mantiene un único procedimiento de entrenamiento. No se comprobó que fuese neutro para
 \eegnet{}, el Conformer y LaBraM, y no se conserva registro numérico de la divergencia de
@@ -266,7 +278,7 @@ valor por arquitectura sino un cambio de régimen entre ejecuciones (párrafo
 \eegnet{}   & $2.8\times10^{-3}$ & $256$ & Empleada al pasar al lote $256$, sin búsqueda ni criterio de ajuste registrado; coincide con escalar $10^{-3}$ por la raíz cuadrada del aumento de lote, $10^{-3}\sqrt{8}$ \\
 Conformer   & $1.0\times10^{-3}$ & $256$ & Valor por defecto del esquema; no se comparó de forma sistemática con el de \eegnet{} \\
 LaBraM      & $1.0\times10^{-4}$ & $32$  & Parte de pesos preentrenados: en una prueba preliminar, con la tasa por defecto producía una salida constante para todas las entradas \\
-EEGMamba    & $1.0\times10^{-3}$ & $32$  & Cómputo en \texttt{bfloat16}: los núcleos de espacio de estados superan el rango numérico representable en \texttt{float16} y divergen (sección~\ref{sec:eegmamba-adapt}) \\
+EEGMamba    & $1.0\times10^{-3}$ & $32$  & Cómputo en formato bfloat de 16 bits: los núcleos de espacio de estados superan el rango numérico representable en formato de coma flotante de 16 bits y divergen (sección~\ref{sec:eegmamba-adapt}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -277,7 +289,7 @@ búsqueda sistemática de hiperparámetros. Sí hubo decisiones tomadas observan
 principal: la cabeza de EEGMamba se eligió comparando su exactitud intra-sujeto sobre las
 mismas particiones que luego se reportan (sección~\ref{sec:eegmamba-adapt}) y se trasladó al
 protocolo \loso{}, lo que pudo favorecer ligeramente a esa arquitectura, y la tasa de LaBraM
-y la precisión \texttt{bfloat16} se fijaron tras pruebas preliminares sobre el mismo
+y la precisión formato bfloat de 16 bits se fijaron tras pruebas preliminares sobre el mismo
 conjunto. La comparación debe leerse, por tanto, entre arquitecturas en una configuración
 funcional y no óptima. El tamaño de lote tampoco es constante ($256$ frente a $32$), lo que
 altera el número de actualizaciones del optimizador por época y no solo la velocidad de
@@ -322,8 +334,8 @@ arquitecturas:
 \begin{itemize}
   \item \textbf{Precisión de cómputo.} Los núcleos de espacio de estados del
   bloque Mamba (recorrido selectivo y exponenciales) superan el rango numérico
-  representable en media precisión \texttt{float16} y producen valores no numéricos pasadas las primeras
-  épocas. Se sustituye \texttt{float16} por \texttt{bfloat16}, que conserva el
+  representable en media precisión formato de coma flotante de 16 bits y producen valores no numéricos pasadas las primeras
+  épocas. Se sustituye formato de coma flotante de 16 bits por formato bfloat de 16 bits, que conserva el
   rango de exponente de la precisión simple y elimina el desbordamiento sin
   penalización de velocidad apreciable.
   \item \textbf{Recorte de gradiente.} La norma del gradiente se acota a $1.0$
@@ -453,13 +465,12 @@ reflexión de canales, con la semilla $2026$. El ruido en Fourier en \loso{} no 
 \subsection{Variantes con una sola semilla y ablaciones recortadas en LaBraM y EEGMamba}
 \label{sec:ablaciones-recortadas}
 
-LaBraM y EEGMamba cuestan varias horas cada ablación intra-sujeto, porque
+Cada ablación de LaBraM y EEGMamba requiere varias horas de cómputo, porque
 saturan la GPU y la paralelización por trabajadores apenas las acelera. Por coste de
 cómputo se decidió, antes de ejecutarlas, limitar sus ablaciones a la reflexión de canales,
 el ruido en Fourier y la ventana de \seg{0} a \seg{2}, esta última porque cambia el número
 de parches. \eegnet{} y el Conformer recorren las ocho: tres subbandas, dos ventanas, sin
-aumentación, reflexión de canales y ruido en Fourier. Por tanto los efectos de subbanda,
-de la ventana de \seg{3} y de la ausencia de aumentación no se evalúan en LaBraM ni en
-EEGMamba.
+aumentación, reflexión de canales y ruido en Fourier. Las bandas $\mu$ y $\beta$ por separado, la ventana de \seg{3} y la ausencia de aumentación no se evaluaron
+en LaBraM ni en EEGMamba; posteriormente se evaluó la banda conjunta $\mu+\beta$ en ambas arquitecturas.
 
 

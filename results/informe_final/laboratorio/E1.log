@@ -1,0 +1,45 @@
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model eegnet --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mu_fir --lr 2.8e-3 --batch 256
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegnet | cfg_hash: 221b9bb4d26a | cudnn.benchmark=False
+  worker 0: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir__w0.log
+  worker 1: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir__w1.log
+  worker 2: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir__w2.log
+  worker 3: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir__w3.log
+  worker 4: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir__w4.log
+  worker 5: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir__w5.log
+  worker 6: 6 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir__w6.log
+  worker 7: 6 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir__w7.log
+
+8 shards + base -> baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir.csv: 1080 filas leidas, 1080 tras deduplicar por run_id
+  filas por semilla: {2026: 1080}
+8 shards + base -> baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mu_fir.csv: 88389 filas leidas, 88389 tras deduplicar por run_id
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model eegnet --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_beta_fir --lr 2.8e-3 --batch 256
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegnet | cfg_hash: 221b9bb4d26a | cudnn.benchmark=False
+  worker 0: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir__w0.log
+  worker 1: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir__w1.log
+  worker 2: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir__w2.log
+  worker 3: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir__w3.log
+  worker 4: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir__w4.log
+  worker 5: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir__w5.log
+  worker 6: 6 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir__w6.log
+  worker 7: 6 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir__w7.log
+
+8 shards + base -> baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir.csv: 1080 filas leidas, 1080 tras deduplicar por run_id
+  filas por semilla: {2026: 1080}
+8 shards + base -> baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_beta_fir.csv: 89267 filas leidas, 89267 tras deduplicar por run_id
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model eegnet --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta_fir --lr 2.8e-3 --batch 256
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegnet | cfg_hash: 221b9bb4d26a | cudnn.benchmark=False
+  worker 0: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir__w0.log
+  worker 1: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir__w1.log
+  worker 2: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir__w2.log
+  worker 3: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir__w3.log
+  worker 4: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir__w4.log
+  worker 5: 7 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir__w5.log
+  worker 6: 6 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir__w6.log
+  worker 7: 6 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir__w7.log
+
+8 shards + base -> baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir.csv: 1080 filas leidas, 1080 tras deduplicar por run_id
+  filas por semilla: {2026: 1080}
+8 shards + base -> baseline_eegnet_within_completo_global_porsesion_epochs_cache_ica_mubeta_fir.csv: 86131 filas leidas, 86131 tras deduplicar por run_id

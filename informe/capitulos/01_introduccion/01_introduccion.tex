@@ -1,15 +1,27 @@
 \chapter{Introducción}
 \label{cap:introduccion}
-Las interfaces cerebro-computador permiten traducir señales cerebrales en comandos de comunicación o control. Entre sus paradigmas, la imaginación motora utiliza cambios de actividad asociados con la representación de un movimiento, sin exigir su ejecución. La generalización a personas no incluidas en el entrenamiento es una condición relevante para extender su uso a múltiples usuarios.
+Las interfaces cerebro-computador permiten traducir señales cerebrales en comandos de comunicación o control. Entre sus paradigmas, la imaginación motora utiliza cambios de actividad asociados con la representación de un movimiento, sin exigir su ejecución. La generalización a una persona nueva es una condición relevante para extender su uso a múltiples usuarios.
 
 \section{Contextualización}
-La electroencefalografía (EEG) superficial permite registrar actividad relacionada con la imaginación motora, pero sus señales varían entre personas y sesiones. Las diferencias fisiológicas y de adquisición pueden alterar la distribución de entrada y reducir el desempeño de una interfaz cerebro-computador (BCI) ante un usuario nuevo. La necesidad de recalibración limita la escalabilidad de estos sistemas \cite{li2026survey,huang2023discrepancy}.
+Las interfaces cerebro-computador (BCI) establecen una comunicación directa entre la actividad cerebral y sistemas externos, con aplicaciones en la rehabilitación neuromotora, el control de prótesis y los dispositivos de asistencia para personas con discapacidad motora \cite{wolpaw2007bci,camargo2023prototype}. Las BCI basadas en electroencefalografía (EEG) superficial son no invasivas, de bajo costo y de alta resolución temporal. En el paradigma de imaginación motora, la representación mental de un movimiento modifica los ritmos sensoriomotores, y esos cambios pueden traducirse en comandos \cite{pfurtscheller1999}.
 
-Los antecedentes incluyen evaluaciones individuales y estudios independientes del sujeto; sus cifras no son directamente comparables cuando cambian datos, clases y particiones. Por ejemplo, el anteproyecto informó para transferencia de estilo en validación dejando un sujeto fuera (\loso{}) exactitudes de 67.92\,\% en BCI IV-2a y 72.40\,\% en CBCIC \cite{han2026source}; esas cifras requieren cotejo con la fuente original, como se indica en el capítulo 2. La comparación de familias bajo datos y evaluación comunes aporta evidencia para seleccionar modelos y reconocer límites de generalización, sin suponer que los resultados se trasladan a cualquier población o dispositivo.
+Las señales EEG varían entre personas y entre sesiones de una misma persona. Las diferencias anatómicas, fisiológicas y cognitivas, junto con las condiciones de adquisición, alteran la distribución estadística de las señales; este fenómeno se conoce como cambio de dominio. Un clasificador entrenado con un grupo de personas pierde exactitud ante una persona nueva, y la recalibración individual que esto exige limita la escalabilidad de estos sistemas \cite{li2026survey,huang2023discrepancy}.
+
+El aprendizaje profundo ha mejorado la decodificación de EEG mediante redes convolucionales compactas como \eegnet{} \cite{lawhern2018}, arquitecturas híbridas con mecanismos de atención \cite{song2023conformer,abibullaev2023review}, modelos de espacio de estados \cite{wang2025eegmamba} y modelos fundacionales preentrenados con grandes volúmenes de EEG \cite{jiang2024labram}. Con frecuencia, estas arquitecturas se entrenan y evalúan para cada usuario por separado, de modo que su capacidad de generalizar a personas no vistas durante el entrenamiento queda sin examinar.
+
+Los antecedentes incluyen evaluaciones individuales y estudios independientes del sujeto con conjuntos de datos, clases y particiones diferentes, por lo que sus cifras no son directamente comparables (capítulo~\ref{cap:antecedentes}). La comparación de familias arquitectónicas bajo datos, preprocesamiento y evaluación comunes aporta evidencia para seleccionar modelos y reconocer los límites de su generalización, sin suponer que los resultados se trasladan a cualquier población o dispositivo.
 \section{Planteamiento del problema y objetivos}
-La variabilidad entre usuarios y la no estacionariedad del EEG dificultan aplicar a un nuevo participante un clasificador entrenado con otras personas. Aunque existen arquitecturas convolucionales, de atención, de espacio de estados y modelos preentrenados, las diferencias entre estudios en selección de datos, procesamiento y validación dificultan atribuir sus resultados a la arquitectura. Además, contrastar directamente un modelo individual con uno multiusuario confunde el cambio de persona con el volumen de entrenamiento. Se requiere una evaluación compartida que examine tanto el desempeño como la degradación y sus condiciones. La pregunta del anteproyecto fue: ¿Cómo determinar el tipo de arquitectura de máquinas de aprendizaje profundo que ofrece mejor desempeño frente al cambio de dominio en sistemas BCI multiusuario basados en imaginación motora?
+Las BCI de imaginación motora han mostrado potencial para traducir patrones de actividad cerebral en comandos para sistemas de asistencia e interacción humano-máquina. Sin embargo, su paso de entornos controlados con un único usuario a aplicaciones con múltiples usuarios se ve limitado por la no estacionariedad de la señal y por la variabilidad entre sujetos. El cambio de dominio resultante degrada la exactitud de los clasificadores y obliga a recalibraciones costosas \cite{li2026survey}. Los enfoques individuales suelen alcanzar exactitudes mayores, pero requieren calibraciones extensas para cada usuario, lo que restringe su adopción fuera de entornos controlados \cite{abibullaev2023review}.
 
-Los objetivos del trabajo son los siguientes; su instanciación experimental y sus diferencias respecto del anteproyecto se examinan en el capítulo~\ref{cap:conclusiones}.
+La investigación en BCI evolucionó desde enfoques clásicos, como los patrones espaciales comunes (CSP) con análisis discriminante lineal (LDA), hacia redes convolucionales como \eegnet{} y, posteriormente, hacia modelos híbridos con mecanismos de atención de tipo Transformer y Conformer \cite{lawhern2018,song2023conformer,abibullaev2023review}. Más recientemente se propusieron modelos de espacio de estados y modelos fundacionales preentrenados \cite{wang2025eegmamba,jiang2024labram}. En el ámbito nacional, trabajos recientes abordaron la rehabilitación, la representación espectral, la estimación de incertidumbre y la predicción de canales \cite{camargo2023prototype,milanes2021shallow,milanes2021monte,gomez2025prediction}; no obstante, presentaron limitaciones en el tamaño de los conjuntos de datos y en el número de sujetos, y no evaluaron sistemáticamente el cambio de dominio.
+
+Los estudios difieren en la selección de datos, los canales, el procesamiento y la validación, lo que dificulta atribuir sus resultados a la arquitectura. Tampoco existe consenso sobre las decisiones metodológicas más favorables en cada etapa de una BCI, desde el paradigma de generación de la señal y la selección de canales hasta el procesamiento y la arquitectura de clasificación. Además, contrastar directamente un modelo individual con uno multiusuario confunde el cambio de persona con el volumen de entrenamiento. Se requiere una evaluación compartida que examine el desempeño, la degradación y las condiciones en que esta se produce.
+
+Por lo tanto, esta investigación buscó responder la siguiente pregunta: ¿Cómo determinar el tipo de arquitectura de máquinas de aprendizaje profundo que ofrece mejor desempeño frente al cambio de dominio en sistemas BCI multiusuario basados en imaginación motora?
+
+El trabajo se desarrolló en el ámbito académico y experimental, sin construcción de bases de datos propias ni implementación de sistemas clínicos en tiempo real. Se utilizaron bases de datos públicas de EEG y herramientas de libre acceso, con un flujo de procesamiento común y reproducible.
+
+Los objetivos del trabajo fueron los siguientes; su instanciación experimental se examina en el capítulo~\ref{cap:conclusiones}.
 
 
 \subsection*{Objetivo general}
@@ -36,9 +48,7 @@ permita la identificación de la arquitectura con mayor robustez.
         de entrada compatibles con las arquitecturas seleccionadas.
         \label{oe:2}
 
-  \item Implementar y configurar las arquitecturas Conformers, Mamba y
-        \textit{Foundation Models} para la decodificación de imaginación
-        motora.
+  \item Implementar y configurar las arquitecturas Conformer y EEGMamba, además de modelos fundacionales, para la decodificación de imaginación motora.
         \label{oe:3}
 
   \item Evaluar comparativamente el desempeño de generalización de las
@@ -48,9 +58,9 @@ permita la identificación de la arquitectura con mayor robustez.
 \end{enumerate}
 
 \section{Descripción del trabajo}
-Se seleccionaron datos públicos de imaginación motora de manos izquierda y derecha: OpenBMI, con 54 participantes, para la evaluación principal, y WBCIC-SHU para validación externa con 45 canales comunes. No se desarrolló hardware propio. El procesamiento comprendió filtrado, reducción de artefactos, segmentación y normalización; las representaciones se adaptaron a cada red. Se utilizaron recursos de cómputo locales y GPU en la nube. EEGNet se empleó como referencia, Conformer y EEGMamba se entrenaron desde cero y LaBraM Base se ajustó completamente a partir de pesos preentrenados.
+Se seleccionaron datos públicos de imaginación motora de manos izquierda y derecha: OpenBMI, con 54 participantes, para la evaluación principal, y WBCIC-SHU para validación externa con 45 canales comunes. No se desarrolló hardware propio. El procesamiento comprendió filtrado, reducción de artefactos, segmentación y normalización; las representaciones se adaptaron a cada red. Se utilizaron recursos de cómputo locales y GPU en la nube. \eegnet{} se empleó como referencia, Conformer y EEGMamba se entrenaron desde cero y LaBraM Base se ajustó completamente a partir de pesos preentrenados.
 
-Se evaluaron particiones intra-sujeto por sesión y \loso{} en OpenBMI, con semillas 2026, 2027 y 2028, además de transferencia externa y criterios de estabilidad, costo y robustez. En \loso{}, las exactitudes medias sobre los 54 sujetos y tres semillas fueron 0.761 para EEGNet, 0.747 para Conformer, 0.755 para LaBraM y 0.715 para EEGMamba. Las semillas no compartieron completamente el régimen de optimización. El menor indicador de degradación entre personas correspondió a EEGNet y el menor indicador de cambio de protocolo a EEGMamba. La regla de decisión, fijada después del primer análisis, prefirió EEGNet por su menor costo medido entre las tres arquitecturas equivalentes en exactitud \loso{} y degradación; la preferencia se limita a las semillas y regímenes evaluados en el conjunto principal y no establece superioridad en todos los ejes (capítulo 5).
+Se evaluaron particiones intra-sujeto por sesión y \loso{} en OpenBMI, con semillas 2026, 2027 y 2028, además de transferencia externa y criterios de estabilidad, costo y robustez. En \loso{}, las exactitudes medias sobre los 54 sujetos y tres semillas fueron 0.761 para \eegnet{}, 0.747 para Conformer, 0.755 para LaBraM y 0.715 para EEGMamba. Las semillas no compartieron completamente el régimen de optimización. El menor indicador de degradación entre personas correspondió a \eegnet{} y el menor indicador de cambio de protocolo a EEGMamba. La regla de decisión, fijada después del primer análisis, prefirió \eegnet{} por su menor costo medido entre las tres arquitecturas equivalentes en exactitud \loso{} y degradación. La preferencia se limitó a las semillas y regímenes evaluados en el conjunto principal; no estableció superioridad en todos los ejes (capítulo 5).
 
 \section{Organización de los capítulos}
 El capítulo 2 presenta los antecedentes y fundamentos de EEG, imaginación motora, cambio de dominio y arquitecturas que justifican la comparación.
@@ -61,7 +71,7 @@ El capítulo 4 define las arquitecturas, particiones, indicadores y procedimient
 
 El capítulo 5 presenta las pruebas, resultados y análisis, incluida la validación externa y los criterios adicionales de comparación.
 
-El capítulo 6 confronta los objetivos y la pregunta de investigación con la evidencia y precisa las diferencias frente al anteproyecto.
+El capítulo 6 confronta los objetivos y la pregunta de investigación con la evidencia y precisa cómo se concretaron los objetivos en la ejecución.
 
 El capítulo 7 propone trabajos futuros derivados de las limitaciones observadas. Los anexos complementan el informe con información de apoyo y reproducibilidad.
 
@@ -70,7 +80,7 @@ El capítulo 7 propone trabajos futuros derivados de las limitaciones observadas
 \item Comparación de cuatro arquitecturas con particiones \loso{} comunes en OpenBMI y tres semillas, con distinción de los regímenes de entrenamiento (capítulos 4 y 5).
 \item Indicador de degradación entre personas basado en los mismos pesos para evitar confundir ese cambio con el volumen de entrenamiento (capítulo 4).
 \item Análisis separado del cambio de persona y del cambio de conjunto y protocolo mediante validación externa (capítulos 4 y 5).
-\item Evaluación de robustez mediante varios criterios y una regla de decisión que prefirió EEGNet entre las arquitecturas equivalentes en exactitud \loso{} y degradación, por su menor costo medido, bajo las semillas y regímenes evaluados en un único conjunto principal; esta preferencia no implica superioridad en todos los ejes ni generalización universal (capítulos 4 y 5).
+\item Evaluación de robustez mediante varios criterios y una regla de decisión que prefirió \eegnet{} entre las arquitecturas equivalentes en exactitud \loso{} y degradación, por su menor costo medido, bajo las semillas y regímenes evaluados en un único conjunto principal. Esta preferencia no implicó superioridad en todos los ejes ni generalización universal (capítulos 4 y 5).
 \item Código y resultados para reproducir los experimentos en un repositorio público \cite{ayala2026repo}, junto con cachés públicas de OpenBMI y WBCIC-SHU en Hugging Face (capítulos 3 y 5).
 \end{enumerate}
 No se registran artículos ni ponencias derivados de este trabajo.

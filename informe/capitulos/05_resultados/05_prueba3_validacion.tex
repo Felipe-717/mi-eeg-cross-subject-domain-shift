@@ -12,10 +12,10 @@ una ganancia común a todos los canales) y cuánto de la caída corresponde a la
 
 Al pasar de \openbmi{} a un conjunto registrado en otra institución, con otro amplificador y otro
 montaje (el subconjunto de dos clases de WBCIC-SHU \cite{yang2025wbcic}, con $51$ participantes), la
-exactitud de las cuatro arquitecturas cae entre $0.095$ y $0.123$ por el cambio de protocolo de adquisición.
-El conjunto no es más difícil, la escala de amplitud no sostiene la explicación de la caída bajo el contraste
-de normalización, y el diseño no permite afirmar que la caída por protocolo supere a la debida al cambio de
-persona. Los protocolos son los de la
+exactitud de las cuatro arquitecturas cayó entre $0.095$ y $0.123$ por el cambio de protocolo de adquisición.
+El modelo nativo alcanzó entre $0.766$ y $0.822$ en participantes vistos; esta cifra muestra que el conjunto es
+decodificable, pero no permite descartar diferencias de dificultad entre conjuntos. El diseño no permite afirmar
+que la caída por protocolo supere a la debida al cambio de persona. Los protocolos son los de la
 sección~\ref{sec:protocolos-extra} y el preprocesamiento se armonizó según la
 sección~\ref{sec:wbcic-preproc}. Los resultados son la media de tres semillas ($2026$, $2027$ y $2028$), con
 la desviación típica entre semillas cuando procede, y los diez sujetos apartados son los mismos en las tres;
@@ -75,11 +75,10 @@ segmentos por persona frente a $360$ de un modelo de \openbmi{}
 (sección~\ref{sec:protocolos-extra}), lo que la reduce. No se ha medido cuál domina. La
 sección~\ref{sec:descomposicion} obtiene una medida que no depende del modelo nativo.
 
-\subsection{La caída no es un problema de escala}
+\subsection{Contraste de políticas de normalización}
 
-La escala de amplitud \textbf{no sostiene la explicación de la caída}: la normalización por segmento, que
-corregiría una ganancia global, no supera a la política \emph{origen}, que no usa ningún dato del destino
-(tabla~\ref{tab:politicas}).
+La normalización por segmento no mejoró de forma consistente el desempeño; este contraste no permite
+descartar una diferencia de ganancia global ni otras diferencias de escala (tabla~\ref{tab:politicas}).
 
 \begin{table}[H]
 \centering
@@ -125,11 +124,11 @@ EEGMamba & origen $-$ sujeto & $-0.008$ & $[-0.021,\ +0.005]$ & 0.26 & 0.77 \\
 \end{tabular}
 \end{table}
 
-Las tres políticas caen dentro de $1.7$ puntos entre sí en \eegnet{}, LaBraM y EEGMamba, y en el
-Conformer dentro de $3.6$. El origen es la mejor en tres de las cuatro arquitecturas y, tras la corrección
-de Holm sobre los ocho contrastes, supera a la normalización por segmento en \eegnet{}
-($p_{\text{Holm}} = 0.010$) y en el Conformer ($0.001$); en EEGMamba la media mayor es la de la
-normalización por sujeto y la diferencia no se detecta ($p_{\text{Holm}} = 0.77$). Usar estadísticos del
+La normalización por sujeto empleó ensayos de evaluación sin etiquetas y, por ello, sus cifras correspondieron a adaptación transductiva. Las tres políticas quedaron dentro de $1.7$ puntos entre sí en \eegnet{}, LaBraM y EEGMamba, y en el
+Conformer dentro de $3.6$. El origen fue la mejor en tres de las cuatro arquitecturas y, tras la corrección
+de Holm sobre los ocho contrastes, superó a la normalización por segmento en \eegnet{}
+($p_{\text{Holm}} = 0.010$) y en el Conformer ($0.001$); en EEGMamba la media mayor fue la de la
+normalización por sujeto y la diferencia no se detectó ($p_{\text{Holm}} = 0.77$). Usar estadísticos del
 destino antes de clasificar no aporta una mejora consistente.
 
 El alcance es limitado: la política por segmento solo elimina la escala global del segmento, y las
@@ -141,12 +140,12 @@ políticas corrige diferencias de covarianza espacial, que un alineamiento de co
 \subsection{Descomposición de la degradación entre persona y protocolo}
 \label{sec:descomposicion}
 
-La \textbf{caída por cambio de protocolo} es clara: se sitúa entre $0.095$ y $0.123$ y su intervalo excluye
-el cero en las cuatro arquitecturas. La caída por cambio de persona es menor en estimación puntual (de
-$0.055$ a $0.087$), pero se estima con mucha menos precisión, y \textbf{la diferencia entre ambas caídas no
-es significativa} en ninguna arquitectura (tablas~\ref{tab:descomposicion} y~\ref{tab:descomposicion-ic}).
-Las tres columnas de desempeño proceden de un mismo conjunto de pesos por arquitectura y semilla, entrenado
-con $44$ sujetos y los $45$ canales comunes, de modo que sus diferencias son restables; la segunda diferencia
+La \textbf{caída por cambio de protocolo} fue clara: se situó entre $0.095$ y $0.123$ y su intervalo excluyó
+el cero en las cuatro arquitecturas. La caída por cambio de persona fue menor en estimación puntual (de
+$0.055$ a $0.087$), pero se estimó con mucha menos precisión, y \textbf{la diferencia entre ambas caídas no
+fue significativa} en ninguna arquitectura (tablas~\ref{tab:descomposicion} y~\ref{tab:descomposicion-ic}).
+Las tres columnas de desempeño procedieron de un mismo conjunto de pesos por arquitectura y semilla, entrenado
+con $44$ sujetos y los $45$ canales comunes, de modo que sus diferencias son comparables; la segunda diferencia
 corresponde al factor compuesto del protocolo de adquisición. La columna de sujetos vistos es el conjunto
 que determina la parada temprana y comparte sesión con el entrenamiento, lo que tiende a elevar la caída
 atribuida a la persona.
@@ -223,6 +222,55 @@ Así, el \dsi{} (subsección~\ref{sec:dsi-resultados}), positivo en las cuatro e
 límites superiores de $0.068$ a $0.088$ (tabla~\ref{tab:bootstrap}), mide la degradación ante personas nuevas del mismo conjunto; la validación
 externa añade la caída al cambiar de conjunto de datos, que ese indicador no proporciona.
 
+
+\label{sec:cinco-particiones-resultados}
+La evaluación se amplió a cinco particiones para comparar las políticas de normalización en ambos destinos (tabla~\ref{tab:cinco-particiones}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exactitud en cinco particiones y tres semillas por arquitectura, destino y normalización. La media y la desviación estándar (DE) corresponden a 15 ejecuciones con igual peso; el rango abarca las cinco medias de tres semillas. La normalización por sujeto es transductiva y utiliza ensayos de evaluación sin etiquetas.}
+\label{tab:cinco-particiones}
+\begin{tabular}{lllccc}
+\toprule
+Arquitectura & Destino & Normalización & Media & DE & Rango \\
+\midrule
+\eegnet{} & \openbmi{} & Origen & 0.769 & 0.022 & [0.731, 0.787] \\
+\eegnet{} & WBCIC-SHU & Origen & 0.613 & 0.009 & [0.608, 0.624] \\
+\eegnet{} & \openbmi{} & Por segmento & 0.735 & 0.027 & [0.693, 0.757] \\
+\eegnet{} & WBCIC-SHU & Por segmento & 0.597 & 0.015 & [0.584, 0.614] \\
+\eegnet{} & \openbmi{} & Por sujeto & 0.756 & 0.029 & [0.716, 0.790] \\
+\eegnet{} & WBCIC-SHU & Por sujeto & 0.601 & 0.007 & [0.593, 0.607] \\
+\midrule
+Conformer & \openbmi{} & Origen & 0.751 & 0.028 & [0.713, 0.780] \\
+Conformer & WBCIC-SHU & Origen & 0.616 & 0.005 & [0.612, 0.621] \\
+Conformer & \openbmi{} & Por segmento & 0.704 & 0.021 & [0.675, 0.726] \\
+Conformer & WBCIC-SHU & Por segmento & 0.592 & 0.009 & [0.587, 0.598] \\
+Conformer & \openbmi{} & Por sujeto & 0.727 & 0.031 & [0.688, 0.758] \\
+Conformer & WBCIC-SHU & Por sujeto & 0.600 & 0.007 & [0.594, 0.609] \\
+\midrule
+LaBraM & \openbmi{} & Origen & 0.758 & 0.019 & [0.731, 0.775] \\
+LaBraM & WBCIC-SHU & Origen & 0.605 & 0.010 & [0.591, 0.610] \\
+LaBraM & \openbmi{} & Por segmento & 0.741 & 0.024 & [0.710, 0.767] \\
+LaBraM & WBCIC-SHU & Por segmento & 0.590 & 0.008 & [0.581, 0.598] \\
+LaBraM & \openbmi{} & Por sujeto & 0.746 & 0.025 & [0.711, 0.770] \\
+LaBraM & WBCIC-SHU & Por sujeto & 0.600 & 0.006 & [0.593, 0.605] \\
+\midrule
+EEGMamba & \openbmi{} & Origen & 0.715 & 0.020 & [0.687, 0.733] \\
+EEGMamba & WBCIC-SHU & Origen & 0.597 & 0.010 & [0.587, 0.602] \\
+EEGMamba & \openbmi{} & Por segmento & 0.704 & 0.018 & [0.677, 0.720] \\
+EEGMamba & WBCIC-SHU & Por segmento & 0.587 & 0.008 & [0.576, 0.594] \\
+EEGMamba & \openbmi{} & Por sujeto & 0.713 & 0.018 & [0.691, 0.732] \\
+EEGMamba & WBCIC-SHU & Por sujeto & 0.598 & 0.009 & [0.593, 0.605] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con normalización de origen, el orden puntual de exactitud fue \eegnet{}, LaBraM, Conformer y EEGMamba en \openbmi{}, y Conformer, \eegnet{}, LaBraM y EEGMamba en WBCIC-SHU. Las políticas por sujeto emplearon información sin etiquetas del destino y sus cifras describieron adaptación transductiva; no fueron directamente comparables con una evaluación prospectiva sin acceso previo a esos ensayos.
+
+El cociente de las medias de ambas poblaciones produjo un \idp{} de $0.202$ para \eegnet{}, $0.179$ para Conformer, $0.202$ para LaBraM y $0.164$ para EEGMamba. Los intervalos exploratorios al $95$\,\%, obtenidos por remuestreo de las cinco particiones completas, fueron respectivamente $[0.179, 0.221]$, $[0.152, 0.206]$, $[0.180, 0.221]$ y $[0.138, 0.187]$. Estos intervalos describieron la variación entre solo cinco grupos y no sustituyeron los intervalos jerárquicos por sujetos del análisis original. El menor \idp{} puntual siguió correspondiendo a EEGMamba, seguido del Conformer; LaBraM y \eegnet{} intercambiaron su orden y quedaron prácticamente empatados, sin evidencia de superioridad por ese orden.
+
+En un contraste exploratorio de las cinco particiones, TOST con margen $0.03$ y corrección de Holm y la prueba bayesiana respaldaron la equivalencia entre \eegnet{}, Conformer y LaBraM para exactitud en \openbmi{}. Para la caída absoluta entre persona nueva y WBCIC-SHU, ambos criterios se cumplieron para \eegnet{} frente a Conformer y LaBraM, pero no conjuntamente para Conformer frente a LaBraM. Los sujetos compartieron modelos y una media de WBCIC-SHU, por lo que estos contrastes no constituyeron una confirmación inferencial independiente. Además, evaluaron desenlaces distintos a los de la regla original en \loso{}, que se mantuvo sin cambios.
+
 \subsection{Aplicación del criterio de robustez}
 \label{sec:aplicacion-robustez}
 
@@ -233,7 +281,7 @@ las columnas de estabilidad se calculan sobre las exactitudes \loso{} promediada
 
 \begin{table}[H]
 \centering
-\caption{Los tres ejes del criterio de robustez, con la media de tres semillas por participante.
+\caption{Los tres ejes del criterio de robustez, con el \idp{} original de un sorteo de $44+10$ y la media de tres semillas por participante.
 Menor es mejor en las columnas de
 degradación, en la desviación típica (Desv.) y en el recuento bajo umbral; mayor es mejor en la exactitud y en el percentil
 $5$. Ninguna arquitectura obtiene el mejor valor en los tres ejes.}
@@ -253,19 +301,19 @@ EEGMamba & 0.036 & \textbf{0.137} & \textbf{0.103} & 0.552 & 26/54 & 0.715 \\
 \end{tabular}
 \end{table}
 
-El menor \dsi{} corresponde a \eegnet{}, el menor \idp{} a EEGMamba ($0.137$, frente a $0.144$ del Conformer,
+En el análisis original de una partición, el menor \dsi{} correspondió a \eegnet{}, el menor \idp{} a EEGMamba ($0.137$, frente a $0.144$ del Conformer,
 diferencia menor que la desviación entre semillas de este último, $0.018$) y el menor recuento bajo umbral a
-LaBraM, que tiene además la mayor caída por protocolo ($0.123$) y el percentil $5$ más alto ($0.581$).
-EEGMamba presenta la menor desviación ($0.103$), pero queda por debajo en exactitud y en recuento bajo umbral
-y tiene el percentil $5$ más bajo ($0.552$), el caso de compresión del rango advertido en la definición del
-criterio. La diferencia entre las caídas por protocolo y por persona del Conformer vale $0.003$, $0.007$ y
+LaBraM, que tuvo además la mayor caída por protocolo ($0.123$) y el percentil $5$ más alto ($0.581$).
+EEGMamba presentó la menor desviación ($0.103$), pero quedó por debajo en exactitud y en recuento bajo umbral
+y tuvo el percentil $5$ más bajo ($0.552$), el caso de compresión del rango advertido en la definición del
+criterio. La diferencia entre las caídas por protocolo y por persona del Conformer valió $0.003$, $0.007$ y
 $0.041$ en las tres semillas, y la de EEGMamba $0.048$, $0.050$ y $-0.002$, de modo que ningún patrón del
 Conformer es exclusivo ni estable.
 
-El \idp{} es entre $3.2$ y $6.1$ veces el \dsi{}, una proporción solo descriptiva, porque proceden de
+En ese análisis original, el \idp{} fue entre $3.2$ y $6.1$ veces el \dsi{}, una proporción solo descriptiva, porque procedieron de
 protocolos distintos ($62$ frente a $45$ canales); la comparación del mismo modelo sobre los mismos canales es
 la de la sección~\ref{sec:descomposicion}. De ello no se sigue que alguna sea más robusta: el \idp{} se
-sitúa entre $0.137$ y $0.167$ pese a diferir hasta en tres órdenes de magnitud en parámetros, en el
+situó entre $0.137$ y $0.167$ pese a diferir hasta en tres órdenes de magnitud en parámetros, en el
 preentrenamiento y en el procesamiento de la señal. Sus intervalos jerárquicos al $95$\,\% son $[0.054,\
 0.243]$ (\eegnet{}), $[0.034,\ 0.242]$ (Conformer), $[0.074,\ 0.248]$ (LaBraM) y $[0.054,\ 0.215]$ (EEGMamba),
 de amplitud $0.16$ a $0.21$. Que arquitecturas de $2\,626$ parámetros y de $5.8$ millones presenten caídas no
@@ -276,7 +324,7 @@ predicción, por lo que la representación permanece constante en la comparació
 \subsection{Alineamiento euclidiano en la transferencia}
 \label{sec:ea-transferencia}
 
-El alineamiento euclidiano \textbf{no recupera la caída por protocolo}: la caída calculada aumenta en las
+El alineamiento euclidiano \textbf{no recupera la caída por protocolo}: la caída calculada aumentó en las
 cuatro arquitecturas (de $+0.033$ a $+0.068$), con intervalo que excluye el cero en \eegnet{} y en EEGMamba
 (tablas~\ref{tab:ea-transferencia} y~\ref{tab:ea-caidas}). El contraste es pareado por participante frente a
 la base de la misma semilla ($2026$), con los $45$ canales comunes; al ser una sola semilla, el cambio se

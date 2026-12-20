@@ -1,8 +1,8 @@
 \subsection{Ablaciones intra-sujeto de preprocesamiento y aumentación}
 \label{sec:ablaciones-f4}
 
-Ningún efecto de preprocesamiento o aumentación es común a las cuatro arquitecturas: la ventana corta, la
-banda $\mu+\beta$ y la reflexión de canales se asocian con una exactitud mayor en algunas y no en otras
+Ningún efecto de preprocesamiento o aumentación fue común a las cuatro arquitecturas: la ventana corta, la
+banda $\mu+\beta$ y la reflexión de canales se asociaron con una exactitud mayor en algunas y no en otras
 (tabla~\ref{tab:ablaciones-f4}). Los resultados de \eegnet{} y el Conformer están \emph{condicionados al
 régimen de entrenamiento}, porque no existe una base con recorte con la que estimar una cota
 (subsección~\ref{sec:confusor}); en LaBraM la cota es de $0.0182$, y el contraste de EEGMamba no cambia de
@@ -19,7 +19,7 @@ familia de la arquitectura (ocho contrastes en \eegnet{} y Conformer, tres en La
 mín.: menor margen con el que se cumpliría la equivalencia (equivalente dentro de $\pm 0.03$ si
 es $\leq 0.030$). Lectura: \emph{sin cambio de recorte} (EEGMamba); \emph{sin cota
 estimable}, condicionado al régimen (\eegnet{} y Conformer); \emph{supera la cota} o \emph{no
-interpretable}, según la magnitud frente a la cota de $0.0182$ (LaBraM).}
+interpretable}, según la magnitud frente a la cota de $0.0182$ (LaBraM). Los contrastes adicionales de $\mu+\beta$ y de FIR frente a IIR fueron exploratorios y no se corrigieron por multiplicidad; el guion indica que el valor ajustado y el margen mínimo no se calcularon para las filas nuevas. En LaBraM la base es la media por sujeto de las semillas $2027$ y $2028$ con configuración igualada.}
 \label{tab:ablaciones-f4}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -46,11 +46,13 @@ Conformer & banda $\mu$ ($8$ a $13$\,Hz) & $+0.0459$ & $[+0.0084,\ +0.0850]$ & 0
  & reflexión de canales & $+0.0219$ & $[+0.0120,\ +0.0318]$ & 0.002 & 0.030 & sin cota estimable \\
  & ruido en Fourier & $+0.0010$ & $[-0.0049,\ +0.0071]$ & 1.00 & 0.006 & sin cota estimable \\
 \midrule
-LaBraM & ventana $0$ a $2$\,s & $-0.0217$ & $[-0.0406,\ -0.0030]$ & 0.12 & 0.038 & supera la cota \\
+LaBraM & banda $\mu+\beta$ ($8$ a $30$\,Hz) & $+0.0253$ & $[+0.0083,\ +0.0431]$ & -- & -- & mismo régimen \\
+ & ventana $0$ a $2$\,s & $-0.0217$ & $[-0.0406,\ -0.0030]$ & 0.12 & 0.038 & supera la cota \\
  & reflexión de canales & $-0.0139$ & $[-0.0265,\ -0.0011]$ & 0.043 & 0.024 & no interpretable \\
  & ruido en Fourier & $-0.0031$ & $[-0.0098,\ +0.0037]$ & 0.25 & 0.009 & no interpretable \\
 \midrule
-EEGMamba & ventana $0$ a $2$\,s & $+0.0242$ & $[+0.0089,\ +0.0390]$ & 0.004 & 0.037 & sin cambio de recorte \\
+EEGMamba & banda $\mu+\beta$ ($8$ a $30$\,Hz) & $+0.0374$ & $[+0.0088,\ +0.0669]$ & -- & -- & sin cambio de recorte \\
+ & ventana $0$ a $2$\,s & $+0.0242$ & $[+0.0089,\ +0.0390]$ & 0.004 & 0.037 & sin cambio de recorte \\
  & reflexión de canales & $+0.0232$ & $[+0.0090,\ +0.0381]$ & 0.015 & 0.036 & sin cambio de recorte \\
  & ruido en Fourier & $-0.0069$ & $[-0.0150,\ +0.0012]$ & 0.12 & 0.014 & sin cambio de recorte \\
 \bottomrule
@@ -66,11 +68,7 @@ equivalente a la base en el Conformer ($-0.0044$) y en LaBraM se asocia con una 
 \seg{0} a \seg{3} es equivalente a la de \seg{0} a \seg{4} en \eegnet{} y el Conformer. La ventana del
 resto del documento sigue siendo la fijada de antemano.
 
-\paragraph{Subbandas.} La banda $\mu+\beta$ se asocia con una exactitud mayor en el Conformer
-($+0.0781$; $39$ de $54$ participantes mejoran, $r = 0.50$, $p_{\text{Holm}} = 0.002$), y la banda $\beta$
-con una menor en \eegnet{} ($-0.0456$, $p_{\text{Holm}} = 0.009$); las demás no sobreviven a la
-corrección. El signo es opuesto en las dos arquitecturas evaluadas y no se confirmó con otra semilla; no se
-evaluaron en LaBraM ni en EEGMamba.
+\paragraph{Subbandas.} En las ablaciones iniciales, $\mu+\beta$ se asoció con mayor exactitud en el Conformer ($+0.0781$, $p_{\text{Holm}} = 0.002$) y $\beta$ con menor exactitud en \eegnet{} ($-0.0456$, $p_{\text{Holm}} = 0.009$). El contraste de \eegnet{} frente a banda ancha quedó confundido con el recorte de gradiente. Con $\mu+\beta$ IIR, LaBraM alcanzó $0.688$ frente a $0.663$ con banda ancha y configuración igualada; la diferencia fue $+0.0253$ (IC $95$\,\% $[0.0083,\ 0.0431]$). Como sensibilidad, frente a la semilla $2026$ sin recorte fue $+0.0232$ ($[0.0046,\ 0.0428]$), con configuraciones distintas. EEGMamba alcanzó $0.614$ frente a $0.577$, con diferencia $+0.0374$ ($[0.0088,\ 0.0669]$). En ambos modelos los contrastes no demostraron equivalencia con margen $0.03$ según TOST ni la prueba bayesiana. La comparación FIR frente a IIR de \eegnet{}, con configuración idéntica, apoyó equivalencia para $\mu$ y $\mu+\beta$, pero no para $\beta$ (sección~\ref{sec:variantes-banda}).
 
 \paragraph{Aumentación.} La reflexión de canales se asocia con una exactitud mayor en \eegnet{}
 ($+0.0260$, $p_{\text{Holm}} = 0.005$), el Conformer ($+0.0219$, $0.002$) y EEGMamba ($+0.0232$, $0.015$),

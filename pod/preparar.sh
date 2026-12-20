@@ -145,7 +145,9 @@ modelo, cache = sys.argv[1], sys.argv[2]
 # vocabulario). Para eegnet/conformer se ignoran, pero fijan n_chans coherente.
 f = sorted(glob.glob(f"{cache}/sub-*_full.npz"))[0]
 ch_names = [str(c) for c in np.load(f, allow_pickle=True)["ch_names"]]
-n_chans, n_times, n_classes, BATCH = len(ch_names), 801, 2, 256   # OpenBMI completo, batch del baseline
+# Lote real de cada modelo (laboratorio.py, avance_7.py): LaBraM y EEGMamba entrenan con 32.
+BATCH = 32 if modelo in ("labram", "eegmamba") else 256
+n_chans, n_times, n_classes = len(ch_names), 801, 2   # OpenBMI completo
 if not torch.cuda.is_available():
     sys.exit("  x sin GPU")
 dev = torch.device("cuda")

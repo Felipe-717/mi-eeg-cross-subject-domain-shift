@@ -5,14 +5,12 @@ Las propuestas siguientes responden a los alcances y las limitaciones de la secc
 \section{Datos}
 \label{sec:tf-datos}
 
-Para ampliar el alcance de la clasificación binaria y de las poblaciones estudiadas, se propone incorporar conjuntos de electroencefalografía (EEG) con más clases y participantes. Se medirían la exactitud balanceada por clase y la variabilidad entre sujetos, con particiones independientes por participante.
-
-Para reducir la imprecisión asociada al único sorteo de sujetos apartados, se propone repetir el experimento en cinco particiones que cubran todos los participantes, con las cuatro arquitecturas y tres semillas. Se estimarían la caída por persona y sus intervalos de incertidumbre, además de su variación entre particiones.
+Para ampliar el alcance de la clasificación binaria y de las poblaciones estudiadas, se propone incorporar conjuntos de electroencefalografía (EEG) con más clases y participantes. La evaluación mediría la exactitud balanceada por clase y la variabilidad entre sujetos. Para ello, se usarían particiones independientes por participante.
 
 \section{Preprocesamiento}
 \label{sec:tf-preprocesamiento}
 
-Ante el alcance limitado de las ablaciones de subbanda, se propone evaluar la banda mu y beta conjunta en LaBraM y EEGMamba, y en el protocolo de dejar un sujeto fuera (Leave-One-Subject-Out, \loso{}). Se compararían las diferencias pareadas de exactitud frente a las entradas de referencia bajo el mismo régimen de entrenamiento.
+Ante el alcance limitado de las ablaciones de subbanda, se propone evaluar la banda conjunta $\mu+\beta$ en el protocolo de dejar un sujeto fuera (Leave-One-Subject-Out, \loso{}). Se compararían las diferencias pareadas de exactitud frente a las entradas de referencia bajo el mismo régimen de entrenamiento.
 
 Para estudiar la contribución de los electrodos sin introducir información de prueba en la selección, se propone seleccionar canales mediante validación anidada. Se medirían la exactitud en la partición externa, la estabilidad de los canales elegidos y el costo de adquisición frente al conjunto completo.
 
@@ -20,8 +18,6 @@ Para estudiar la contribución de los electrodos sin introducir información de 
 \label{sec:tf-modelos}
 
 La comparación de representaciones quedó limitada por las arquitecturas y el preentrenamiento estudiados. Se propone evaluar EEG-JEPA \cite{li2026eegjepa} como representación preentrenada de EEG, con los mismos sujetos y protocolos; se compararían exactitud, degradación entre dominios y costo con las arquitecturas existentes.
-
-Para completar la evaluación de EEGMamba, excluida de robustez e interpretabilidad, se propone ejecutar ambos análisis en Linux con CUDA y la dependencia correspondiente. Se medirían la caída de exactitud ante perturbaciones y los índices de lateralización con los mismos pesos, sujetos y condiciones de las demás arquitecturas.
 
 \section{Entrenamiento y evaluación}
 \label{sec:tf-entrenamiento}
@@ -33,7 +29,7 @@ Para cuantificar la incertidumbre de las variantes evaluadas con una semilla, se
 \section{Transferencia y despliegue}
 \label{sec:tf-transferencia}
 
-La calibración y el alineamiento transductivo no establecen desempeño en uso prospectivo. Se propone estudiar calibración del modelo transferido y alineamiento con datos disponibles hasta cada instante, evaluados en sesiones posteriores; se medirían exactitud, número de ensayos de calibración y degradación frente a la condición sin adaptación.
+La calibración y el alineamiento transductivo no establecen desempeño en uso prospectivo. Se propone estudiar la calibración del modelo transferido y el alineamiento con datos disponibles hasta cada instante, evaluados en sesiones posteriores. Se medirían la exactitud, el número de ensayos de calibración y la degradación frente a la condición sin adaptación.
 
 Para separar mejor los factores de adquisición, se propone evaluar transferencia entre conjuntos adicionales y protocolos armonizados, junto con una validación entre sujetos dentro del conjunto de destino. Se medirían las caídas de exactitud y sus intervalos por participante, sin atribuir a un único factor los cambios compuestos.
 

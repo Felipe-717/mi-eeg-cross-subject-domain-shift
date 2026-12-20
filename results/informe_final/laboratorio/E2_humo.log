@@ -1,0 +1,88 @@
+
+/root/ws/venv/bin/python scripts/informe_apartado_5particiones.py --modelos eegnet --particiones 1 --semillas 2026 --max-epochs 2
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegnet | cfg_hash: 3751db89ea59 | cudnn.benchmark=False
+HOLDOUT: 11 sujetos fuera del entrenamiento (semilla 2026): sub-04 sub-07 sub-10 sub-13 sub-17 sub-30 sub-34 sub-36 sub-47 sub-51 sub-52
+ALL: 43 sujetos, train 15480 | val 1720 | 1 semillas (canales=comun_wbcic, 45 ch)
+    ep   0/2 | train 0.7082 | val 0.6928 * |   4.5 s/ep | sin mejora  0/20 | ~0 min rest.
+    ep   1/2 | train 0.6960 | val 0.6912 * |   4.2 s/ep | sin mejora  0/20 | ~0 min rest.
+  [1/1 100%  transcurrido  0.2min  ETA ~   0min] all_openbmi_seed2026_comun_wbcic_global_hold11s2026: val acc=0.545 kappa=0.091 (9.8s, 2 ep)
+  guardia ok: los 11 sujetos estan fuera del entrenamiento
+Modelo eegnet (openbmi, semilla 2026) -> openbmi: 11 sujetos, 45 canales
+  sub-04: source=0.522  per_trial=0.502  per_subject=0.502
+  sub-07: source=0.557  per_trial=0.535  per_subject=0.555
+  sub-10: source=0.565  per_trial=0.557  per_subject=0.547
+  sub-13: source=0.463  per_trial=0.468  per_subject=0.475
+  sub-17: source=0.588  per_trial=0.562  per_subject=0.598
+  sub-30: source=0.512  per_trial=0.490  per_subject=0.485
+  sub-34: source=0.565  per_trial=0.550  per_subject=0.540
+  sub-36: source=0.570  per_trial=0.580  per_subject=0.557
+  sub-47: source=0.562  per_trial=0.560  per_subject=0.545
+  sub-51: source=0.480  per_trial=0.487  per_subject=0.495
+  sub-52: source=0.522  per_trial=0.530  per_subject=0.532
+
+politica      acc media      sd    kappa  (azar 0.50)
+per_subject      0.5302  0.0369   0.0605
+per_trial        0.5293  0.0370   0.0586
+source           0.5370  0.0401   0.0741
+
+-> /root/ws/tesis/results/informe_final/apartado5/prueba_2ep/eegnet/p1_s2026/openbmi.csv
+Modelo eegnet (openbmi, semilla 2026) -> wbcic_2c: 51 sujetos, 45 canales
+  solo la particion reservada: 2040 de 10198 segmentos (20.0%)
+  sub-001: source=0.575  per_trial=0.550  per_subject=0.525
+  sub-002: source=0.575  per_trial=0.525  per_subject=0.550
+  sub-003: source=0.575  per_trial=0.525  per_subject=0.500
+  sub-004: source=0.550  per_trial=0.550  per_subject=0.575
+  sub-005: source=0.550  per_trial=0.575  per_subject=0.550
+  sub-006: source=0.475  per_trial=0.500  per_subject=0.500
+  sub-007: source=0.525  per_trial=0.600  per_subject=0.600
+  sub-008: source=0.525  per_trial=0.500  per_subject=0.475
+  sub-009: source=0.525  per_trial=0.500  per_subject=0.550
+  sub-010: source=0.625  per_trial=0.650  per_subject=0.650
+  sub-011: source=0.475  per_trial=0.450  per_subject=0.500
+  sub-012: source=0.475  per_trial=0.425  per_subject=0.525
+  sub-013: source=0.675  per_trial=0.675  per_subject=0.650
+  sub-014: source=0.475  per_trial=0.525  per_subject=0.475
+  sub-015: source=0.475  per_trial=0.525  per_subject=0.525
+  sub-016: source=0.475  per_trial=0.525  per_subject=0.550
+  sub-017: source=0.550  per_trial=0.475  per_subject=0.575
+  sub-018: source=0.700  per_trial=0.775  per_subject=0.675
+  sub-019: source=0.575  per_trial=0.525  per_subject=0.475
+  sub-020: source=0.400  per_trial=0.400  per_subject=0.425
+  sub-021: source=0.575  per_trial=0.550  per_subject=0.550
+  sub-022: source=0.575  per_trial=0.575  per_subject=0.625
+  sub-023: source=0.525  per_trial=0.550  per_subject=0.625
+  sub-024: source=0.550  per_trial=0.525  per_subject=0.500
+  sub-025: source=0.500  per_trial=0.500  per_subject=0.475
+  sub-026: source=0.550  per_trial=0.550  per_subject=0.550
+  sub-027: source=0.500  per_trial=0.475  per_subject=0.550
+  sub-028: source=0.450  per_trial=0.450  per_subject=0.450
+  sub-029: source=0.450  per_trial=0.450  per_subject=0.425
+  sub-030: source=0.475  per_trial=0.525  per_subject=0.425
+  sub-031: source=0.400  per_trial=0.425  per_subject=0.400
+  sub-032: source=0.600  per_trial=0.600  per_subject=0.575
+  sub-033: source=0.600  per_trial=0.575  per_subject=0.575
+  sub-034: source=0.575  per_trial=0.550  per_subject=0.450
+  sub-035: source=0.500  per_trial=0.500  per_subject=0.550
+  sub-036: source=0.500  per_trial=0.400  per_subject=0.450
+  sub-037: source=0.600  per_trial=0.600  per_subject=0.650
+  sub-038: source=0.350  per_trial=0.400  per_subject=0.375
+  sub-039: source=0.475  per_trial=0.450  per_subject=0.500
+  sub-040: source=0.575  per_trial=0.525  per_subject=0.500
+  sub-041: source=0.575  per_trial=0.575  per_subject=0.600
+  sub-042: source=0.500  per_trial=0.575  per_subject=0.500
+  sub-043: source=0.575  per_trial=0.550  per_subject=0.575
+  sub-044: source=0.550  per_trial=0.525  per_subject=0.525
+  sub-045: source=0.575  per_trial=0.600  per_subject=0.575
+  sub-046: source=0.525  per_trial=0.575  per_subject=0.575
+  sub-047: source=0.625  per_trial=0.550  per_subject=0.575
+  sub-048: source=0.575  per_trial=0.525  per_subject=0.600
+  sub-049: source=0.700  per_trial=0.625  per_subject=0.650
+  sub-050: source=0.475  per_trial=0.500  per_subject=0.550
+  sub-051: source=0.525  per_trial=0.500  per_subject=0.525
+
+politica      acc media      sd    kappa  (azar 0.50)
+per_subject      0.5353  0.0695   0.0706
+per_trial        0.5304  0.0708   0.0608
+source           0.5353  0.0704   0.0706
+
+-> /root/ws/tesis/results/informe_final/apartado5/prueba_2ep/eegnet/p1_s2026/wbcic.csv

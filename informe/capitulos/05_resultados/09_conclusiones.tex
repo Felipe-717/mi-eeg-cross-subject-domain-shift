@@ -1,8 +1,8 @@
 \section{Conclusiones}
 
 \begin{itemize}
-\item En \openbmi{}, la comparación de protocolos y el indicador de degradación mostraron que la diferencia entre personas vistas y no vistas debe distinguirse del cambio de volumen de datos; solo LaBraM mostró degradación significativa tras Holm.
-\item Las variantes de procesamiento y alineamiento no tuvieron un efecto común a todas las arquitecturas; la calibración ensayada con pocos ejemplos no produjo ganancia.
-\item La transferencia a WBCIC-SHU redujo la exactitud respecto de personas nuevas de \openbmi{}, lo que limita la extrapolación entre protocolos de adquisición.
-\item Los criterios adicionales mostraron que la elección de arquitectura depende tanto de la equivalencia práctica como del costo y de las condiciones de medición; la robustez y la saliencia se examinaron en una sola partición y semilla.
+\item En \openbmi{}, solo LaBraM presentó degradación significativa entre participantes vistos y no vistos tras la corrección de Holm. La comparación utilizó los mismos pesos y no estuvo confundida por el volumen de entrenamiento, pero los ensayos de participantes vistos compartieron sesión con los de entrenamiento.
+\item La banda $\mu+\beta$ mostró efectos dependientes de la arquitectura: las diferencias de exactitud fueron $-0.0060$ en \eegnet{}, $+0.0781$ en Conformer, $+0.0253$ en LaBraM y $+0.0374$ en EEGMamba, con las limitaciones de régimen y multiplicidad indicadas en la tabla~\ref{tab:ablaciones-f4}. En \eegnet{}, la comparación FIR frente a IIR apoyó equivalencia para $\mu$ y $\mu+\beta$, pero no para $\beta$.
+\item En cinco particiones y tres semillas, la normalización de origen produjo exactitudes medias entre $0.715$ y $0.769$ en los sujetos apartados de \openbmi{} y entre $0.597$ y $0.616$ en WBCIC-SHU (tabla~\ref{tab:cinco-particiones}). La caída limitó la extrapolación entre protocolos de adquisición.
+\item En la evaluación descriptiva de robustez con diez sujetos y una semilla, EEGMamba presentó una caída de $0.099$ al anular el $0.30$ de los canales y de $0.034$ con ruido gaussiano a $0$ dB de relación señal-ruido (tabla~\ref{tab:perturbaciones}). La elección de arquitectura también dependió de la equivalencia práctica, la estabilidad y el costo.
 \end{itemize}

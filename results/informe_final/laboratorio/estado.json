@@ -1,0 +1,223 @@
+[
+  {
+    "trabajo": "E1",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/train_baseline.py",
+      "--mode",
+      "within",
+      "--dataset",
+      "openbmi",
+      "--model",
+      "eegnet",
+      "--channels",
+      "completo",
+      "--per-session",
+      "--workers",
+      "8",
+      "--seeds",
+      "2026",
+      "--cache",
+      "/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mu_fir",
+      "--lr",
+      "2.8e-3",
+      "--batch",
+      "256"
+    ],
+    "inicio": "2026-11-25T02:30:40.424231",
+    "fin": "2026-11-25T03:56:58.214385",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E1",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/train_baseline.py",
+      "--mode",
+      "within",
+      "--dataset",
+      "openbmi",
+      "--model",
+      "eegnet",
+      "--channels",
+      "completo",
+      "--per-session",
+      "--workers",
+      "8",
+      "--seeds",
+      "2026",
+      "--cache",
+      "/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_beta_fir",
+      "--lr",
+      "2.8e-3",
+      "--batch",
+      "256"
+    ],
+    "inicio": "2026-11-25T03:56:58.214826",
+    "fin": "2026-11-25T05:24:08.849920",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E1",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/train_baseline.py",
+      "--mode",
+      "within",
+      "--dataset",
+      "openbmi",
+      "--model",
+      "eegnet",
+      "--channels",
+      "completo",
+      "--per-session",
+      "--workers",
+      "8",
+      "--seeds",
+      "2026",
+      "--cache",
+      "/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta_fir",
+      "--lr",
+      "2.8e-3",
+      "--batch",
+      "256"
+    ],
+    "inicio": "2026-11-25T05:24:08.850427",
+    "fin": "2026-11-25T06:48:09.308911",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E2",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/informe_apartado_5particiones.py",
+      "--modelos",
+      "eegnet"
+    ],
+    "inicio": "2026-11-25T06:48:09.309541",
+    "fin": "2026-11-25T08:53:41.954580",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E3",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/informe_apartado_5particiones.py",
+      "--modelos",
+      "conformer"
+    ],
+    "inicio": "2026-11-25T08:53:41.955041",
+    "fin": "2026-11-25T10:39:02.578406",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E3",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/informe_apartado_5particiones.py",
+      "--modelos",
+      "labram"
+    ],
+    "inicio": "2026-11-25T10:39:02.579561",
+    "fin": "2026-11-25T16:21:44.160663",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E3",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/informe_apartado_5particiones.py",
+      "--modelos",
+      "eegmamba"
+    ],
+    "inicio": "2026-11-25T16:21:44.161213",
+    "fin": "2026-11-25T22:55:04.833944",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E4",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/train_baseline.py",
+      "--mode",
+      "within",
+      "--dataset",
+      "openbmi",
+      "--model",
+      "labram",
+      "--channels",
+      "completo",
+      "--per-session",
+      "--workers",
+      "8",
+      "--seeds",
+      "2026",
+      "--cache",
+      "/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta",
+      "--lr",
+      "1.0e-4",
+      "--batch",
+      "32"
+    ],
+    "inicio": "2026-11-25T22:55:04.836039",
+    "fin": "2026-11-26T04:12:20.309943",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E4",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/train_baseline.py",
+      "--mode",
+      "within",
+      "--dataset",
+      "openbmi",
+      "--model",
+      "eegmamba",
+      "--channels",
+      "completo",
+      "--per-session",
+      "--workers",
+      "8",
+      "--seeds",
+      "2026",
+      "--cache",
+      "/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta",
+      "--lr",
+      "1.0e-3",
+      "--batch",
+      "32"
+    ],
+    "inicio": "2026-11-26T04:12:20.310770",
+    "fin": "2026-11-26T06:05:08.735665",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E5",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/informe_robustez.py",
+      "--arq",
+      "eegmamba",
+      "--salida",
+      "/root/ws/tesis/results/informe_final/laboratorio/eegmamba"
+    ],
+    "inicio": "2026-11-26T06:05:08.736967",
+    "fin": "2026-11-26T06:09:02.842952",
+    "codigo_salida": 0
+  },
+  {
+    "trabajo": "E5",
+    "comando": [
+      "/root/ws/venv/bin/python",
+      "scripts/informe_interpretabilidad.py",
+      "--arq",
+      "eegmamba",
+      "--salida",
+      "/root/ws/tesis/results/informe_final/laboratorio/eegmamba"
+    ],
+    "inicio": "2026-11-26T06:09:02.843678",
+    "fin": "2026-11-26T06:09:51.681473",
+    "codigo_salida": 0
+  }
+]

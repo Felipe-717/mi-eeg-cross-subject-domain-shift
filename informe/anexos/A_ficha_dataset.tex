@@ -2,15 +2,17 @@
 \label{anexo:dataset}
 
 Caracterización de \openbmi{} \cite{lee2019} (Actividad 1.5), verificada sobre los
-54 sujetos.
+54 sujetos. Las tablas~\ref{tab:ficha-identificacion},~\ref{tab:ficha-estructura} y~\ref{tab:ficha-adquisicion} presentan la identificación, estructura y adquisición del conjunto, respectivamente.
 
 \begin{table}[H]
 \centering
-\caption{Identificación del conjunto de datos.}
+\caption{Identificación y acceso al conjunto \openbmi{} empleado en el estudio.}
+\label{tab:ficha-identificacion}
 \begin{tabular}{p{4.2cm}p{9.5cm}}
 \toprule
+Característica & Descripción \\
+\midrule
 Nombre & \openbmi{}  \textit{EEG dataset and OpenBMI toolbox for three BCI paradigms} \\
-Identificador (MOABB) & \texttt{Lee2019\_MI} \\
 Referencia & \textit{GigaScience} \textbf{8}(5), giz002, 2019 \cite{lee2019} \\
 Paradigma usado & Imaginación motora (el corpus incluye además ERP y SSVEP) \\
 Acceso & GigaDB, a través de MOABB 1.5.0 \\
@@ -20,15 +22,18 @@ Acceso & GigaDB, a través de MOABB 1.5.0 \\
 
 \begin{table}[H]
 \centering
-\caption{Estructura del conjunto de datos.}
+\caption{Estructura y balance de los ensayos de los 54 participantes de \openbmi{}.}
+\label{tab:ficha-estructura}
 \begin{tabular}{p{4.2cm}p{9.5cm}}
 \toprule
+Característica & Descripción \\
+\midrule
 Sujetos & 54 \\
 Sesiones por sujeto & 2 (días distintos) \\
 Ejecuciones por sesión & 2 (\textit{offline} y \textit{online}) \\
 Ensayos por sujeto & 400 \\
 Total de ensayos & 21\,600 \\
-Clases & \texttt{left\_hand}, \texttt{right\_hand} \\
+Clases & mano izquierda y mano derecha \\
 Balance de clases & 200 / 200 en los 54 sujetos, sin excepción \\
 Nivel de azar & 0.50 \\
 \bottomrule
@@ -37,16 +42,19 @@ Nivel de azar & 0.50 \\
 
 \begin{table}[H]
 \centering
-\caption{Adquisición y preprocesamiento.}
+\caption{Características de adquisición y preprocesamiento de los 54 participantes de \openbmi{}.}
+\label{tab:ficha-adquisicion}
 \begin{tabular}{p{4.2cm}p{9.5cm}}
 \toprule
-Canales EEG & 62 (se excluyen \texttt{EMG1}--\texttt{EMG4} y \texttt{STI\,014}) \\
+Característica & Descripción \\
+\midrule
+Canales EEG & 62 (se excluyen cuatro canales de electromiografía y el canal de eventos) \\
 Frecuencia nativa & \hz{1000} \\
-Montaje & \texttt{standard\_1005} \\
+Montaje & sistema internacional 10-05 \\
 Referencia original & Nasión \\
 Frecuencia tras preprocesamiento & \hz{200} \\
 Ventana de modelado & \seg{0.0}--\seg{4.0} (801 muestras) \\
-Integridad & verificada en los 54 sujetos: sin NaN/inf; formas y balance conformes \\
+Integridad & verificada en los 54 sujetos: sin valores no finitos; dimensiones y balance conformes \\
 \bottomrule
 \end{tabular}
 \end{table}

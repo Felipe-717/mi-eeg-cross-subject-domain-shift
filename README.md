@@ -70,7 +70,7 @@ python scripts/verificar_cifras.py --avance7
 python scripts/verificar_cifras.py --informe-final
 ```
 
-The expected counts are 195, 3608 and 371 verified figures, respectively. The last option checks the figures added in the final report (Bayesian signed-rank test with ROPE, equivalence tests on degradation, computational cost, seed stability, robustness to perturbations and saliency lateralization) against `results/informe_final/` and against the LaTeX sources.
+The expected counts are 195, 3608 and 504 verified figures, respectively. The last option checks the figures added in the final report (Bayesian signed-rank test with ROPE, equivalence tests on degradation, computational cost, seed stability, robustness to perturbations, saliency lateralization, held-out subjects in five partitions, FIR vs IIR and mu+beta) against `results/informe_final/` and against the LaTeX sources.
 
 ## Final report analyses
 

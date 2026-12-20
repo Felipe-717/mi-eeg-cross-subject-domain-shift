@@ -1,0 +1,33 @@
+
+/root/ws/venv/bin/python scripts/construir_variantes.py --origen /root/ws/tesis/data/processed/openbmi/epochs_cache_ica --destino /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mu_fir --tipo banda_fir --banda 8 13
+/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mu_fir: 54 sujetos escritos ahora, 54 en total
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model eegnet --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mu_fir --lr 2.8e-3 --batch 256 --subjects sub-01 --max-epochs 2 --variante smokemu
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegnet | cfg_hash: 3751db89ea59 | cudnn.benchmark=False
+  worker 0: 1 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_vsmokemu_epochs_cache_ica_mu_fir__w0.log
+
+1 shards + base -> baseline_eegnet_within_completo_global_porsesion_vsmokemu_epochs_cache_ica_mu_fir.csv: 20 filas leidas, 20 tras deduplicar por run_id
+  filas por semilla: {2026: 20}
+1 shards + base -> baseline_eegnet_within_completo_global_porsesion_vsmokemu_epochs_cache_ica_mu_fir.csv: 40 filas leidas, 40 tras deduplicar por run_id
+
+/root/ws/venv/bin/python scripts/construir_variantes.py --origen /root/ws/tesis/data/processed/openbmi/epochs_cache_ica --destino /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_beta_fir --tipo banda_fir --banda 13 30
+/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_beta_fir: 54 sujetos escritos ahora, 54 en total
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model eegnet --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_beta_fir --lr 2.8e-3 --batch 256 --subjects sub-01 --max-epochs 2 --variante smokebeta
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegnet | cfg_hash: 3751db89ea59 | cudnn.benchmark=False
+  worker 0: 1 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_vsmokebeta_epochs_cache_ica_beta_fir__w0.log
+
+1 shards + base -> baseline_eegnet_within_completo_global_porsesion_vsmokebeta_epochs_cache_ica_beta_fir.csv: 20 filas leidas, 20 tras deduplicar por run_id
+  filas por semilla: {2026: 20}
+1 shards + base -> baseline_eegnet_within_completo_global_porsesion_vsmokebeta_epochs_cache_ica_beta_fir.csv: 40 filas leidas, 40 tras deduplicar por run_id
+
+/root/ws/venv/bin/python scripts/construir_variantes.py --origen /root/ws/tesis/data/processed/openbmi/epochs_cache_ica --destino /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta_fir --tipo banda_fir --banda 8 30
+/root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta_fir: 54 sujetos escritos ahora, 54 en total
+
+/root/ws/venv/bin/python scripts/train_baseline.py --mode within --dataset openbmi --model eegnet --channels completo --per-session --workers 8 --seeds 2026 --cache /root/ws/tesis/data/processed/openbmi/epochs_cache_ica_mubeta_fir --lr 2.8e-3 --batch 256 --subjects sub-01 --max-epochs 2 --variante smokemubeta
+Device: cuda (NVIDIA A40) | dataset: openbmi (2 clases, azar 0.50) | modelo: eegnet | cfg_hash: 3751db89ea59 | cudnn.benchmark=False
+  worker 0: 1 unidades -> /root/ws/tesis/logs/baseline_eegnet_within_completo_global_porsesion_vsmokemubeta_epochs_cache_ica_mubeta_fir__w0.log
+
+1 shards + base -> baseline_eegnet_within_completo_global_porsesion_vsmokemubeta_epochs_cache_ica_mubeta_fir.csv: 20 filas leidas, 20 tras deduplicar por run_id
+  filas por semilla: {2026: 20}
+1 shards + base -> baseline_eegnet_within_completo_global_porsesion_vsmokemubeta_epochs_cache_ica_mubeta_fir.csv: 40 filas leidas, 40 tras deduplicar por run_id

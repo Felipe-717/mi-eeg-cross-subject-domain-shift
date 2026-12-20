@@ -7,7 +7,7 @@ requisito del segundo objetivo específico. Todos los parámetros fueron constan
 del código, sin ajuste por sujeto (tabla~\ref{tab:preproc}).
 
 \begin{longtable}{p{2.9cm}p{3.4cm}p{6.8cm}}
-\caption{Parámetros de la cadena de preprocesamiento.}\label{tab:preproc}\\
+\caption{Parámetros de la cadena de preprocesamiento aplicada a los datos de \openbmi{}.}\label{tab:preproc}\\
 \toprule
 \textbf{Paso} & \textbf{Valor} & \textbf{Justificación} \\
 \midrule
@@ -18,7 +18,7 @@ del código, sin ajuste por sujeto (tabla~\ref{tab:preproc}).
 \endhead
 Filtro pasa banda & \hz{0.5}--\hz{40}, FIR (respuesta finita al impulso) de fase cero (MNE) & Rango frecuencial útil para la detección de tareas de imaginación motora (bandas mu \hz{8}--\hz{13} y beta \hz{13}--\hz{30}) \cite{pfurtscheller1999}. Excluye además de la banda de paso la red eléctrica de \hz{60} y su armónico, por lo que no se aplica un filtro \textit{notch} adicional \\
 Remuestreo    & \hz{200} & Captura las frecuencias de imaginación motora (mu y beta) respetando el teorema de Nyquist, con menor costo computacional (menos memoria y cálculo); es además la frecuencia de entrada usada en los trabajos originales de LaBraM y EEGMamba \cite{jiang2024labram,wang2025eegmamba} \\
-Montaje      & \texttt{standard\_1005} & Incluye las posiciones del sistema 10-05 presentes en el registro, necesarias para el mapeo espacial de los canales \\
+Montaje      & montaje estándar del sistema 10-05 & Incluye las posiciones del sistema 10-05 presentes en el registro, necesarias para el mapeo espacial de los canales \\
 Referencia    & Referencia promedio común (common average reference, CAR) & Requerida por ICLabel para la clasificación de componentes independientes \cite{pion2019iclabel} \\
 Artefactos    & ICA (análisis de componentes independientes) + ICLabel & Infomax extendido \cite{lee1999infomax}, 30 componentes, ajustado por \textit{run}; detalle en la sección~\ref{sec:artefactos} \\
 Segmentación  & \seg{0.0}--\seg{4.0} tras la señal & Ventana fijada de antemano, de \seg{0} a \seg{4} tras la señal de inicio, que cubre el periodo de la tarea del registro original \cite{lee2019}; no se eligió por exactitud (sección~\ref{sec:ablaciones-f4}) \\
@@ -107,12 +107,12 @@ dentro de la época, y está correlacionada con la clase por construcción. Un
 modelo puede alcanzar exactitud alta decodificando el movimiento ocular en lugar
 de la actividad motora imaginada.
 
-Para cuantificarlo se diseñó un control que decodifica la clase usando
+Para cuantificarlo se diseñó un control que decodificó la clase usando
 \emph{únicamente} una aproximación de electrooculograma construida con los dos canales
 frontopolares: una derivación horizontal, $\mathrm{Fp2}-\mathrm{Fp1}$, y una vertical, su
 promedio. Sobre ellas se calculó la log-varianza en nueve bandas de \hz{0.5} a \hz{38} y se
-clasifica con análisis discriminante lineal (LDA) con contracción, en validación cruzada estratificada de 5 \textit{folds}. Bajo
-la hipótesis nula de ausencia de contaminación, ese decodificador debe rendir al
+clasificó con análisis discriminante lineal (LDA) con contracción, en validación cruzada estratificada de 5 \textit{folds}. Bajo
+la hipótesis nula de ausencia de contaminación, ese decodificador debía rendir al
 nivel del azar. Se aplicó por sujeto una prueba binomial exacta unilateral ($n = 400$) con
 corrección de Holm \cite{holm1979} sobre los 54 sujetos; la prueba supone ensayos
 independientes, lo que los ensayos consecutivos de una sesión no cumplen de forma estricta.
@@ -120,7 +120,7 @@ La limpieza se realizó con ICA e ICLabel \cite{pion2019iclabel}, implementados 
 MNE-Python \cite{gramfort2013mne}: infomax extendido
 con 30 componentes, ajustado por \textit{run} sobre la señal continua a \hz{200}, sobre una
 copia filtrada desde \hz{1}, en la misma condición
-con la que se entrenó ICLabel, y aplicado a la señal de \hz{0.5} a \hz{40}. Se descartan las
+con la que se entrenó ICLabel, y aplicado a la señal de \hz{0.5} a \hz{40}. Se descartaron las
 componentes clasificadas como oculares con probabilidad $\geq 0.8$, musculares con
 $\geq 0.9$ y de ruido de canal con $\geq 0.5$. La tabla~\ref{tab:artefactos} reporta el
 efecto de la limpieza.
@@ -141,23 +141,22 @@ Exactitud agregada en canales motores   & $0.774 \pm 0.126$  & $0.750 \pm 0.141$
 \end{table}
 
 La atribución espectral separó dos confundidores distintos: siete sujetos con
-firma ocular (\hz{0.5}--\hz{8}) y dos con firma muscular ($>\hz{20}$). Se dice que
-un sujeto queda \emph{marcado} cuando, tras la limpieza, el control ocular
-(decodificador que usa solo la aproximación de electrooculograma, prueba binomial exacta con
-corrección de Holm) sigue detectando decodificación significativamente por encima
-del azar. Cuatro sujetos quedan marcados: \texttt{sub-06} y \texttt{sub-29}, ya
-contaminados antes de la limpieza, persisten; \texttt{sub-32} y \texttt{sub-37}
-cruzan el umbral de forma marginal tras el ICA (exactitud del \textit{proxy} ocular
-de 0.59 y 0.61 frente al azar de 0.50). Los cuatro se declaran residuales y se
-someten al análisis de sensibilidad de la sección~\ref{sec:sensibilidad}.
+firma ocular (\hz{0.5}--\hz{8}) y dos con firma muscular ($>\hz{20}$). Se consideró que
+un sujeto quedaba \emph{marcado} cuando, tras la limpieza, el control ocular
+(decodificador que usaba solo la aproximación de electrooculograma, prueba binomial exacta con
+corrección de Holm) seguía detectando decodificación significativamente por encima
+del azar. Cuatro sujetos quedaron marcados: sujeto 06 y sujeto 29, ya
+contaminados antes de la limpieza, persistieron; sujeto 32 y sujeto 37
+cruzaron el umbral de forma marginal tras el ICA (exactitud del \textit{proxy} ocular
+de 0.59 y 0.61 frente al azar de 0.50). Los cuatro se declararon residuales y se
+sometieron al análisis de sensibilidad de la sección~\ref{sec:sensibilidad}.
 
 La tabla~\ref{tab:ablacion} cuantifica el efecto de la limpieza sobre la
-exactitud intra-sujeto de \eegnet{}, con la semilla 2026. Se contrasta el grupo contaminado
+exactitud intra-sujeto de \eegnet{}, con la semilla 2026. Se contrastó el grupo contaminado
 con un grupo de control de siete sujetos tomados entre los no marcados, sin un criterio de
 emparejamiento formal, con el fin de separar el efecto sobre el artefacto del efecto de
-perder señal por el propio procedimiento. Los dos grupos parten de niveles distintos
-(0.827 frente a 0.613), de modo que esa separación es solo aproximada: el grupo de control,
-más cerca del azar, tiene menos margen para bajar.
+perder señal por el propio procedimiento. Los dos grupos partían de niveles distintos, por lo que la separación fue solo
+aproximada: el grupo de control estaba más cerca del azar y tenía menos margen para bajar.
 
 \begin{table}[htbp]
 \centering
@@ -167,32 +166,32 @@ y después de aplicar ICA + ICLabel, sobre 20 particiones por sujeto.}
 \begin{tabular}{llcccc}
 \toprule
 \textbf{Sujeto} & \textbf{Artefacto} & \textbf{Sin limpieza} & \textbf{Con limpieza}
-  & $\boldsymbol{\Delta}$\textbf{ acc} & $\boldsymbol{\Delta}$\textbf{ kappa} \\
+  & $\boldsymbol{\Delta}$\textbf{ exactitud} & $\boldsymbol{\Delta}$\textbf{ kappa} \\
 \midrule
 \multicolumn{6}{l}{\textit{Sujetos contaminados} ($n=9$)} \\
 \addlinespace[2pt]
-sub-04 & Ocular   & 0.813 & 0.588 & $-0.225$ & $-0.450$ \\
-sub-48 & Ocular   & 0.790 & 0.603 & $-0.188$ & $-0.375$ \\
-sub-06 & Ocular   & 0.893 & 0.730 & $-0.163$ & $-0.325$ \\
-sub-49 & Ocular   & 0.738 & 0.575 & $-0.163$ & $-0.325$ \\
-sub-15 & Ocular   & 0.850 & 0.758 & $-0.093$ & $-0.185$ \\
-sub-12 & Ocular   & 0.718 & 0.643 & $-0.075$ & $-0.150$ \\
-sub-29 & Muscular & 0.923 & 0.850 & $-0.073$ & $-0.145$ \\
-sub-35 & Ocular   & 0.973 & 0.903 & $-0.070$ & $-0.140$ \\
-sub-07 & Muscular & 0.745 & 0.690 & $-0.055$ & $-0.110$ \\
+04 & Ocular   & 0.813 & 0.588 & $-0.225$ & $-0.450$ \\
+48 & Ocular   & 0.790 & 0.603 & $-0.188$ & $-0.375$ \\
+06 & Ocular   & 0.893 & 0.730 & $-0.163$ & $-0.325$ \\
+49 & Ocular   & 0.738 & 0.575 & $-0.163$ & $-0.325$ \\
+15 & Ocular   & 0.850 & 0.758 & $-0.093$ & $-0.185$ \\
+12 & Ocular   & 0.718 & 0.643 & $-0.075$ & $-0.150$ \\
+29 & Muscular & 0.923 & 0.850 & $-0.073$ & $-0.145$ \\
+35 & Ocular   & 0.973 & 0.903 & $-0.070$ & $-0.140$ \\
+07 & Muscular & 0.745 & 0.690 & $-0.055$ & $-0.110$ \\
 \addlinespace[3pt]
 \multicolumn{2}{l}{\textbf{Media}} & \textbf{0.827} & \textbf{0.704}
   & $\boldsymbol{-0.123}$ & $\boldsymbol{-0.245}$ \\
 \midrule
 \multicolumn{6}{l}{\textit{Sujetos de control} ($n=7$)} \\
 \addlinespace[2pt]
-sub-11 &       & 0.598 & 0.533 & $-0.065$ & $-0.130$ \\
-sub-13 &       & 0.633 & 0.568 & $-0.065$ & $-0.130$ \\
-sub-02 &       & 0.748 & 0.703 & $-0.045$ & $-0.090$ \\
-sub-14 &       & 0.588 & 0.555 & $-0.033$ & $-0.065$ \\
-sub-18 &       & 0.538 & 0.540 & $+0.003$ & $+0.005$ \\
-sub-19 &       & 0.613 & 0.645 & $+0.033$ & $+0.065$ \\
-sub-17 &       & 0.575 & 0.630 & $+0.055$ & $+0.110$ \\
+11 &       & 0.598 & 0.533 & $-0.065$ & $-0.130$ \\
+13 &       & 0.633 & 0.568 & $-0.065$ & $-0.130$ \\
+02 &       & 0.748 & 0.703 & $-0.045$ & $-0.090$ \\
+14 &       & 0.588 & 0.555 & $-0.033$ & $-0.065$ \\
+18 &       & 0.538 & 0.540 & $+0.003$ & $+0.005$ \\
+19 &       & 0.613 & 0.645 & $+0.033$ & $+0.065$ \\
+17 &       & 0.575 & 0.630 & $+0.055$ & $+0.110$ \\
 \addlinespace[3pt]
 \multicolumn{2}{l}{\textbf{Media}} & \textbf{0.613} & \textbf{0.596}
   & $\boldsymbol{-0.017}$ & $\boldsymbol{-0.034}$ \\
@@ -200,29 +199,28 @@ sub-17 &       & 0.575 & 0.630 & $+0.055$ & $+0.110$ \\
 \end{tabular}
 \end{table}
 
-La caída es de $-0.123$ en el grupo contaminado (Wilcoxon pareado, $p = 0.004$;
-los nueve sujetos bajan) frente a $-0.017$ en el grupo de control, que no alcanza
+La caída fue mayor en el grupo contaminado (Wilcoxon pareado, $p = 0.004$;
+los nueve sujetos bajaron) que en el grupo de control, donde no alcanzó
 significancia ($p = 0.375$, calculado con las diferencias redondeadas de la tabla; solo cuatro
-de siete bajan). El contraste directo entre las caídas de los dos grupos también es
-significativo (Mann-Whitney, $p = 0.002$). La limpieza reduce la exactitud en los sujetos
-donde el control detectó artefacto, lo que es compatible con la eliminación de su
-contribución ocular o muscular, y apenas modifica la del grupo de control.
+de siete bajaron). El contraste directo entre las caídas de los dos grupos también fue
+significativo (Mann-Whitney, $p = 0.002$). La limpieza redujo la exactitud en los sujetos
+donde el control detectó artefacto, lo que fue compatible con la eliminación de su
+contribución ocular o muscular, y apenas modificó la del grupo de control.
 
-Conviene señalar la magnitud de lo que se retiró: en los datos sin limpiar, los
-sujetos contaminados promediaban 0.827 frente a 0.613 de los de control. El
-artefacto no añadía ruido aleatorio, añadía \emph{desempeño espurio} en sujetos
-concretos, que bajo \loso{} son exactamente las particiones de prueba.
+En los datos sin limpiar, el grupo contaminado mostró un desempeño medio superior
+al del grupo de control. El artefacto no añadió ruido aleatorio, sino \emph{desempeño
+espurio} en sujetos concretos, que bajo \loso{} correspondieron a las particiones de prueba.
 
 \subsection{Verificación de la lectura de los datos contra la literatura}
 \label{sec:replica}
 
-Como control de que la carga de los datos, las etiquetas y la partición por sesión son
+Como control de que la carga de los datos, las etiquetas y la partición por sesión eran
 correctas, se replicó el resultado publicado por los autores con CSP + LDA sobre el mismo
 conjunto \cite{lee2019}, empleando su banda, sus canales y su ventana: \hz{8} a \hz{30},
 sus 20 canales motores y de \seg{1.0} a \seg{3.5} tras la señal, sin eliminación de
-artefactos. La réplica difiere de los autores en tres aspectos: trabaja sobre la señal a
-\hz{200} y no a \hz{100}, usa un filtro FIR de fase cero en lugar de su Butterworth de
-orden 5, y emplea CSP de 8 componentes con regularización de Ledoit-Wolf y LDA con
+artefactos. La réplica difirió de la de los autores en tres aspectos: trabajó sobre la señal a
+\hz{200} y no a \hz{100}, usó un filtro FIR de fase cero en lugar de su Butterworth de
+orden 5, y empleó CSP de 8 componentes con regularización de Ledoit-Wolf y LDA con
 contracción. Se evaluó con 10 repeticiones de validación cruzada de 10 \textit{folds} dentro de
 cada sesión, que corresponde a la fila CSP-cv de los autores. Se
 obtuvieron 0.714 y 0.730 en las sesiones primera y segunda, frente a los 0.701 y 0.722
@@ -238,10 +236,10 @@ sección~\ref{sec:artefactos}.
 \subsection{Segundo conjunto de datos: armonización del preprocesamiento}
 \label{sec:wbcic-preproc}
 
-La validación externa emplea el subconjunto de dos clases de WBCIC-SHU
+La validación externa empleó el subconjunto de dos clases de WBCIC-SHU
 \cite{yang2025wbcic}: 51 participantes, 200 segmentos por sesión y 59 canales,
 registrado en una institución distinta y con otro amplificador. De sus tres
-sesiones se emplea únicamente la primera, por las razones y con las consecuencias
+sesiones se empleó únicamente la primera, por las razones y con las consecuencias
 que detalla la sección~\ref{sec:protocolos-extra}.
 
 A diferencia del conjunto principal, que se procesa en este trabajo desde la señal cruda,
@@ -343,15 +341,12 @@ intra-sujeto.
 \end{itemize}
 
 Cada variante usó la semilla $2026$. La banda y la ventana se evaluaron solo en intra-sujeto.
-La banda conjunta de \hz{8} a \hz{30} se evaluó en \eegnet{} y el Conformer; se omitió
-en LaBraM y EEGMamba por costo de cómputo, al igual que las demás subbandas
-(sección~\ref{sec:ablaciones-recortadas}).
+La banda conjunta de \hz{8} a \hz{30} se evaluó en las cuatro arquitecturas; las bandas mu y beta por separado se evaluaron en \eegnet{} y el Conformer (sección~\ref{sec:ablaciones-f4}).
 
 El filtro de banda ancha de \hz{0.5} a \hz{40} es FIR (respuesta finita al impulso) de fase cero de MNE,
-diseñado con \texttt{firwin}. Las subbandas emplean un Butterworth IIR (respuesta infinita al impulso) de orden 4,
-aplicado en ida y vuelta mediante \texttt{sosfiltfilt}, también de fase cero y de
-orden efectivo 8. En la comparación de respuestas de magnitud calculada con
-\texttt{scripts/informe\_filtros\_fir\_iir.py}, la atenuación FIR en los bordes
+diseñado por el método de ventana. Las subbandas emplean un Butterworth IIR (respuesta infinita al impulso) de orden 4,
+aplicado en ida y vuelta mediante secciones de segundo orden, también de fase cero y de
+orden efectivo 8. En la comparación de respuestas de magnitud, la atenuación FIR en los bordes
 inferior y superior fue, respectivamente, 0.023 y 0.044 dB para mu, 0.028 y
 0.029 dB para beta, y 0.032 y 0.037 dB para mu más beta. La IIR presentó
 6.021 dB en cada corte nominal por la doble pasada; MNE sitúa la transición FIR
@@ -366,7 +361,7 @@ fuera de los bordes nominales (figura~\ref{fig:filtros-fir-iir}).
 
 Para aislar el efecto del tipo de filtro se repitieron las tres subbandas en \eegnet{}
 intra-sujeto, con la semilla 2026, filtradas mediante FIR (respuesta finita al impulso) de fase cero.
-% PENDIENTE-E1: resultado
+Con configuración idéntica, las exactitudes medias FIR e IIR fueron, respectivamente, $0.622$ y $0.603$ para mu, $0.624$ y $0.588$ para beta, y $0.623$ y $0.627$ para mu más beta. Las diferencias pareadas FIR menos IIR fueron $0.0192$ (IC $95$\,\% $[0.0054,\ 0.0340]$), $0.0363$ ($[0.0180,\ 0.0556]$) y $-0.0044$ ($[-0.0113,\ 0.0024]$), respectivamente. Con margen $0.03$, TOST y la prueba bayesiana apoyaron la equivalencia para mu y mu más beta, pero no para beta; en esta última la diferencia favoreció FIR. El intervalo de mu superó el margen superior, pues el intervalo de la media y TOST de rangos utilizan criterios distintos. La comparación se retoma en la sección~\ref{sec:ablaciones-f4}.
 
 \subsubsection{Alineamiento euclidiano}
 \label{sec:variantes-ea}

@@ -13,7 +13,7 @@ entre ambos es la que motiva el indicador de la sección~\ref{sec:dsi}.
 Cada sujeto se evaluó consigo mismo y \textbf{por separado en cada sesión}, para
 que el resultado no mezcle la variabilidad entre días con la del propio
 protocolo. Los 200 ensayos de una sesión se reparten en diez \textit{folds} estratificados por
-clase, sorteados con barajado dentro de cada sesión (\texttt{StratifiedKFold}), y no en
+clase, sorteados con barajado dentro de cada sesión, y no en
 bloques temporales contiguos; en cada partición un \textit{fold} distinto actúa como prueba y los
 nueve restantes se usaron para entrenar y validar, como muestra la
 figura~\ref{fig:within}.
@@ -62,7 +62,45 @@ en dos grupos: \textbf{dos sujetos completos} forman el conjunto de validación,
 determina la parada temprana, y los otros \textbf{51} forman el conjunto de entrenamiento. Los
 dos sujetos de validación se eligen de forma determinista y rotan entre \textit{folds}, de
 modo que ninguno actúa siempre como validación. El sujeto de prueba \textbf{no aporta ningún
-ensayo} al entrenamiento, a la validación ni a los estadísticos de normalización.
+ensayo} al entrenamiento, a la validación ni a los estadísticos de normalización. La figura~\ref{fig:loso} esquematiza la partición.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  bloque/.style={draw, minimum width=0.82cm, minimum height=0.75cm},
+  fl/.style={-{Latex[length=1.8mm]}, semithick},
+  x=1cm, y=1cm
+]
+\foreach \pa/\ia in {1/1,2/2,4/4,7/7,8/8,10/53,11/54}{
+  \node[bloque, fill=blue!8] at ({0.9*\pa},0) {\scriptsize \ia};
+}
+\node[bloque, fill=green!15] at ({0.9*5},0) {\scriptsize 5};
+\node[bloque, fill=green!15] at ({0.9*6},0) {\scriptsize 6};
+\node[bloque, fill=orange!25] (test) at ({0.9*3},0) {\scriptsize 3};
+\node at ({0.9*9},0) {$\cdots$};
+
+\node[anchor=south, align=center, font=\scriptsize] (etq) at ({0.9*3},0.75)
+  {prueba: 1 sujeto\\sin ensayos en entrenamiento, validación\\ni normalización};
+\draw[fl] (etq.south) -- (test.north);
+
+\node[anchor=north, align=center] (etqv) at (4.95,-0.95)
+  {\scriptsize validación: 2 sujetos, $2 \times 400 = 800$ ensayos, parada temprana};
+\draw[fl] ([xshift=-0.3cm]etqv.north) -- ({0.9*5},-0.4);
+\draw[fl] ([xshift=0.3cm]etqv.north) -- ({0.9*6},-0.4);
+
+\node[anchor=north, align=center] at (4.95,-2.0)
+  {\scriptsize entrenamiento: 51 sujetos, $51 \times 360 = 18\,360$ ensayos};
+\node[anchor=north, align=center, font=\scriptsize] at (4.95,-2.7)
+  {el sujeto de prueba rota $\rightarrow$ 54 particiones por semilla;\\
+   los dos de validación rotan de forma determinista};
+\end{tikzpicture}
+\caption{Validación \loso{}. En cada partición, un sujeto actúa como prueba, dos sujetos
+completos como validación para la parada temprana y los 51 restantes como entrenamiento.
+El sujeto de prueba rota entre los 54 participantes, con tres semillas ($2026$, $2027$ y
+$2028$) en las cuatro arquitecturas (sección~\ref{sec:semillas-por-arq}).}
+\label{fig:loso}
+\end{figure}
 
 Cada modelo se entrenó así con $51 \times 360 = 18\,360$ ensayos, frente a los 144 del
 protocolo anterior, y se detiene con $2 \times 400 = 800$ ensayos de personas que no
@@ -110,7 +148,7 @@ modelos: $20$ particiones por sujeto y semilla en el primero y $54$ modelos dist
 cada uno entrenado con $51$ sujetos y detenido con otros $2$. Esto impide trasladar \emph{un} modelo a otro conjunto de
 datos, porque no existe un único conjunto de pesos que represente al protocolo.
 
-El protocolo global entrena, por tanto, \textbf{un solo modelo por arquitectura} con la
+El protocolo global entrenó, por tanto, \textbf{un solo modelo por arquitectura} con la
 totalidad de los sujetos disponibles, reservando un $10$\,\% estratificado por sujeto, clase
 y sesión para la parada temprana. No produce ninguna medida de generalización por sí mismo:
 su única salida son los pesos que después se aplicaron al segundo conjunto de datos. La
@@ -216,22 +254,23 @@ y, con ella, la caída de 1 a 2.}
 \label{fig:hold}
 \end{figure}
 
-La selección de los diez sujetos es aleatoria con semilla fija y se recalcula de forma
+La selección de los diez sujetos se realizó de forma aleatoria con semilla fija y se recalculó de forma
 determinista a partir de la lista ordenada de sujetos, sin depender del orden en que el
-sistema de ficheros los devuelva. Los sujetos apartados resultan ser
-sub-04, 07, 13, 17, 30, 34, 36, 47, 51 y 52. Su exactitud \loso{} media, con la media de tres semillas por sujeto, queda por debajo
+sistema de ficheros los devolviera. Los sujetos apartados fueron
+04, 07, 13, 17, 30, 34, 36, 47, 51 y 52. Su exactitud \loso{} media, promediada entre tres semillas por sujeto, quedó por debajo
 de la del resto en las cuatro arquitecturas, entre $2.2$ y $3.1$ puntos: con \eegnet{},
-$0.742$ frente a $0.765$. La diferencia no es significativa (Mann-Whitney, $p = 0.56$ con
-\eegnet{} y entre $0.34$ y $0.58$ con las otras tres), pero con diez sujetos la prueba no
-tiene potencia para descartar un déficit de ese tamaño, que coincide con el margen de
-equivalencia de la sección~\ref{sec:equivalencia}. Como el efecto de la persona se calcula
-restando la exactitud sobre los apartados a la de los sujetos vistos, esa selección puede
-sobrestimarlo en una magnitud comparable. Se hace
-constar que \textbf{la semilla no se volvió a sortear tras comprobar esto}: repetir el
-sorteo hasta obtener un subconjunto favorable sería una selección sesgada.
+$0.742$ frente a $0.765$. La diferencia no fue significativa (Mann-Whitney, $p = 0.56$ con
+\eegnet{} y entre $0.34$ y $0.58$ con las otras tres), y con diez sujetos la prueba no
+tuvo potencia para descartar un déficit de ese tamaño, coincidente con el margen de
+equivalencia de la sección~\ref{sec:equivalencia}.
 
-El diseño original empleó un único sorteo de diez sujetos, por lo que la estimación del \idp{} fue imprecisa. Se planteó una extensión a cinco particiones deterministas de $11$, $11$, $11$, $11$ y $10$ sujetos, con semilla $2026$ y asignaciones registradas en el archivo de particiones del repositorio, para que cada uno de los $54$ sujetos actuara una vez como persona nueva. Cada partición se entrenó con los sujetos restantes y conservó el esquema y la validación interna originales, con ensayos reservados de los sujetos de entrenamiento. Se previó ejecutar \eegnet{} con tres semillas en local y las cuatro arquitecturas en el laboratorio, mediante los scripts de ejecución y análisis de las cinco particiones.
-% PENDIENTE-E2/E3: resultados
+El efecto de la persona se calcula restando la exactitud sobre los apartados a la de los
+sujetos vistos; por ello, la selección podía sobrestimarlo en una magnitud comparable.
+
+Se dejó constancia de que \textbf{la semilla no se volvió a sortear tras comprobar esto}: repetir el
+sorteo hasta obtener un subconjunto favorable habría introducido una selección sesgada.
+
+El diseño original empleó un único sorteo de diez sujetos, por lo que la estimación del \idp{} fue imprecisa. Se planteó una extensión a cinco particiones deterministas de $11$, $11$, $11$, $11$ y $10$ sujetos, con semilla $2026$ y asignaciones registradas en el archivo de particiones del repositorio, para que cada uno de los $54$ sujetos actuara una vez como persona nueva. Cada partición se entrenó con los sujetos restantes y conservó el esquema y la validación interna originales, con ensayos reservados de los sujetos de entrenamiento. Se ejecutaron las cuatro arquitecturas con tres semillas en una GPU NVIDIA A40 de RunPod, con PyTorch 2.9.1. Los resultados se presentan en la sección~\ref{sec:cinco-particiones-resultados}.
 
 \subsubsection{Normalización del conjunto de destino}
 
@@ -241,14 +280,13 @@ diferencia entre ellas es en sí misma informativa sobre la naturaleza del cambi
 
 \begin{itemize}
   \item \textbf{Origen}: se aplicaron la media y la desviación del entrenamiento en
-  \openbmi{}. Es la condición más estricta, en la que no se emplea ninguna información del
+  \openbmi{}. Fue la condición más estricta, en la que no se empleó ninguna información del
   conjunto de destino.
   \item \textbf{Por segmento}: cada segmento se escala con una única media y una única
   desviación, calculadas sobre todos sus canales. No emplea ningún otro segmento, de modo
-  que no es transductiva, y corrige una diferencia de ganancia común a todos los canales;
+  que no es transductiva y corrige una diferencia de ganancia común a todos los canales;
   no corrige diferencias de ganancia entre canales ni de covarianza espacial.
-  \item \textbf{Por sujeto}: estadísticos de cada sujeto del destino. Sí es transductiva,
-  pues supone disponer de todos los datos del sujeto antes de clasificar.
+  \item \textbf{Por sujeto}: se calcularon la media y la desviación con los ensayos de evaluación del propio sujeto de destino, sin sus etiquetas. Esta adaptación transductiva requirió disponer de esos ensayos antes de clasificarlos.
 \end{itemize}
 
 Esta elección permite contrastar una hipótesis concreta y acotada: \textbf{si la caída al
@@ -262,11 +300,11 @@ también con cada normalización. El capítulo~\ref{cap:validacion-externa} mues
 normalización por segmento no recupera el desempeño.
 
 Finalmente, para que el modelo transferido y un modelo entrenado en el destino sean
-comparables, se aparta en WBCIC-SHU un $20$\,\% de los segmentos de \textbf{cada} sujeto,
+comparables, se apartó en WBCIC-SHU un $20$\,\% de los segmentos de \textbf{cada} sujeto,
 estratificado por sujeto y clase, con una semilla propia e independiente de la del
 entrenamiento. Ese subconjunto, $2\,040$ segmentos, exactamente $40$ de cada uno de los
-$51$ sujetos y equilibrado entre clases, no se emplea para entrenar ni para la parada
-temprana de ninguno de los dos modelos, y es donde se miden ambos.
+$51$ sujetos y equilibrado entre clases, no se empleó para entrenar ni para la parada
+temprana de ninguno de los dos modelos, y fue donde se midieron ambos.
 
 \subsection{Calibración con pocos ensayos del sujeto no visto}
 \label{sec:metodo-fewshot}
@@ -288,16 +326,16 @@ sorteo y el mismo resto, de modo que son pareados:
   \item \textbf{Cero.} El modelo \loso{} sin calibrar, medido sobre ese resto. Es la
   referencia pareada: sin ella, la comparación mezclaría el efecto de la calibración con el
   de evaluar sobre menos ensayos.
-  \item \textbf{Estadísticos} (\texttt{stats}). Se sustituyen la media y la desviación por canal del
+  \item \textbf{Estadísticos}. Se sustituyen la media y la desviación por canal del
   entrenamiento por las de los $k$ ensayos de calibración. No se modifica ningún peso.
-  \item \textbf{Cabeza} (\texttt{cabeza}). Se reentrena solo la última capa de clasificación de la
+  \item \textbf{Cabeza}. Se reentrena solo la última capa de clasificación de la
   arquitectura con los $k$ ensayos, y el resto del modelo permanece congelado. Se emplea
   AdamW con tasa de aprendizaje $10^{-3}$ y decaimiento de pesos $10^{-2}$, entropía cruzada
   sin suavizado y $100$ pasos de lote completo, con las capas de normalización por lotes y
   el \textit{dropout} en modo de evaluación (recalcular sus estadísticos con $10$ ensayos
   sería otra forma de adaptación, no la que se quiere medir). La semilla de la cabeza es la
   semilla de la ejecución más el índice del sorteo.
-  \item \textbf{Estadísticos y cabeza} (\texttt{stats+cabeza}). Las dos operaciones: la cabeza se entrenó sobre los
+  \item \textbf{Estadísticos y cabeza}. Las dos operaciones: la cabeza se entrenó sobre los
   ensayos de calibración ya normalizados con sus propios estadísticos.
 \end{itemize}
 
@@ -483,7 +521,7 @@ para una interfaz destinada a usuarios arbitrarios. Se cuantifica mediante la de
 típica de la exactitud por participante, el percentil $5$ de esa distribución y el número
 de participantes situados por debajo del umbral funcional del $70$\,\%.
 
-Los tres ejes se reportan de forma conjunta y no se agregan en un índice único. La
+Los tres ejes se reportaron de forma conjunta y no se agregaron en un índice único. La
 agregación requeriría fijar pesos relativos que ninguna consideración del problema
 justifica, y encubriría el hecho, relevante en sí mismo, de que las arquitecturas se
 ordenan de manera distinta según el eje considerado.
@@ -522,28 +560,30 @@ los mismos sujetos en el mismo orden. Esto permite compararlas sujeto a sujeto e
 lugar de comparar solo los promedios, que es más informativo: la variabilidad
 entre personas es grande y podría impedir detectar una diferencia real entre modelos.
 
-Para decidir si una diferencia observada es atribuible al azar se emplea la
-\textbf{prueba de Wilcoxon para muestras pareadas} \cite{wilcoxon1945}, que compara los
-resultados sujeto por sujeto sin suponer que sigan una distribución normal. Es bilateral,
-sobre los $54$ pares, y reparte las diferencias nulas entre ambos signos
-(\texttt{zero\_method="zsplit"} de SciPy). Se acompaña
-siempre del número de sujetos en que cada arquitectura resulta mejor, que es una
+Para decidir si una diferencia observada era atribuible al azar se empleó la
+\textbf{prueba de Wilcoxon para muestras pareadas} \cite{wilcoxon1945}. La prueba compara
+los resultados sujeto por sujeto sin suponer que sigan una distribución normal. Es bilateral,
+sobre pares, y reparte las diferencias nulas entre ambos signos.
+
+En este análisis se acompañó cada contraste del número de sujetos en que cada
+arquitectura resultó mejor, que es una
 lectura directa de la consistencia del efecto, y del tamaño de efecto
 $r = |Z|/\sqrt{n}$ \cite{fritz2012}, con $Z = \Phi^{-1}(1 - p/2)$ reconstruido a partir del
-valor $p$ bilateral y $n = 54$. Las cuatro arquitecturas cuentan con tres
+valor $p$ bilateral y $n = 54$. Las cuatro arquitecturas contaron con tres
 semillas en los dos protocolos. Los contrastes se calcularon sobre la media de las tres semillas
-($2026$, $2027$ y $2028$) de cada participante, de modo que cada participante aporta un valor por
-arquitectura, el número de pares es siempre $54$ y las semillas no se tratan como réplicas
+($2026$, $2027$ y $2028$) de cada participante, de modo que cada participante aportó un valor por
+arquitectura, el número de pares fue siempre $54$ y las semillas no se trataron como réplicas
 independientes (sección~\ref{sec:estadistica-variantes}); los resultados con la
 semilla $2026$ sola y por semilla se informan en la
 sección~\ref{sec:variabilidad-semillas}.
 
-Cada protocolo y cada métrica constituyen una familia de seis contrastes, uno por par de
+Cada protocolo y cada métrica constituyeron una familia de seis contrastes, uno por par de
 arquitecturas, fijada antes de calcular las cifras con tres semillas. Se reportaron los valores $p$
 sin corregir y corregidos por Holm \cite{holm1979} dentro de cada familia; con tres semillas la
-corrección no cambia ninguna conclusión de significación. La corrección de Holm ordena
-los $m$ valores $p$ de menor a mayor, multiplica el $i$-ésimo por $m - i + 1$ e impone que
-la secuencia ajustada no decrezca.
+corrección no cambió ninguna conclusión de significación.
+
+La corrección de Holm ordena los $m$ valores $p$ de menor a mayor, multiplica el $i$-ésimo
+por $m - i + 1$ e impone que la secuencia ajustada no decrezca.
 
 \subsubsection{Equivalencia práctica}
 \label{sec:equivalencia}
@@ -578,13 +618,13 @@ dependa de uno solo: el intervalo al $90$\,\% por remuestreo pareado dentro de
 $(-\delta, +\delta)$; la prueba de dos contrastes unilaterales con Wilcoxon, corregida por
 Holm en la familia de seis; y la misma con la prueba $t$, sin corregir. Se aplicó también al
 protocolo intra-sujeto. No se interpreta un resultado no significativo como ausencia de
-efecto: se informa como que no se detecta diferencia y, si procede, con el resultado de
+efecto: se informa como que no se detectó diferencia y, si procede, con el resultado de
 equivalencia; y un resultado significativo se acompaña de la magnitud.
 
 
 \subsubsection{Prueba bayesiana de rangos con signo}
 
-Se aplicó la prueba bayesiana de rangos con signo de \cite{benavoli2017} mediante \texttt{baycomp} 1.0.3, con $50\,000$ muestras y semilla $2026$. La entrada fueron las exactitudes pareadas por sujeto, promediadas entre las tres semillas, para cada par de arquitecturas en el mismo protocolo; también se comparó la degradación por sujeto, para la cual una caída menor es mejor. Este promedio incluye los cambios de régimen entre semillas descritos en la sección~\ref{sec:semillas-metodo}, por lo que no constituye una comparación restringida a un único régimen. Se fijó una región de equivalencia práctica (region of practical equivalence, ROPE) de $\pm 0.03$, igual al margen del TOST, con $0.01$ y $0.02$ como análisis de sensibilidad. La salida comprende $P(A\text{ mejor})$, $P(\text{equivalentes})$ y $P(B\text{ mejor})$; se declara la decisión correspondiente si una probabilidad alcanza $0.95$ y, de lo contrario, se informa como indecisa.
+Se aplicó la prueba bayesiana de rangos con signo de \cite{benavoli2017} mediante baycomp 1.0.3, con $50\,000$ muestras y semilla $2026$. La entrada fueron las exactitudes pareadas por sujeto, promediadas entre las tres semillas, para cada par de arquitecturas en el mismo protocolo; también se comparó la degradación por sujeto, para la cual una caída menor es mejor. Este promedio incluye los cambios de régimen entre semillas descritos en la sección~\ref{sec:semillas-metodo}, por lo que no constituye una comparación restringida a un único régimen. Se fijó una región de equivalencia práctica (region of practical equivalence, ROPE) de $\pm 0.03$, igual al margen del TOST, con $0.01$ y $0.02$ como análisis de sensibilidad. La salida comprende $P(A\text{ mejor})$, $P(\text{equivalentes})$ y $P(B\text{ mejor})$; se declara la decisión correspondiente si una probabilidad alcanza $0.95$ y, de lo contrario, se informa como indecisa.
 
 Frente a Wilcoxon, esta prueba distribuye la probabilidad posterior entre ventajas y equivalencia práctica, en lugar de limitarse a un valor $p$ de contraste. Frente al TOST, proporciona directamente una probabilidad de equivalencia dentro de la ROPE, en lugar de una decisión basada en valores $p$.
 
@@ -597,22 +637,22 @@ incertidumbre acompaña a cada cifra reportada. Para acotarla se emplea el
 que el entrenamiento ya produjo, procedimiento que no requiere entrenar ningún modelo
 adicional.
 
-De los $54$ valores por participante de una arquitectura se extraen, con reemplazo, $54$
-valores; se calculó la media de esa extracción; y el procedimiento se repitió
+De los $54$ valores por participante de una arquitectura se extrajeron, con reemplazo, $54$
+valores. Se calculó la media de cada extracción y el procedimiento se repitió
 $B = 10\,000$ veces. El intervalo de confianza al $95$\,\% son los percentiles $2.5$ y
-$97.5$ de esa distribución, sin corrección de sesgo. La semilla del remuestreo se fija en
-$2026$, de modo que dos ejecuciones producen cifras idénticas; como cada cantidad consume
-el generador en un orden distinto, la referencia para reproducir una cifra concreta es la
-función del verificador que la calcula. El remuestreo trata los \textit{folds} \loso{} como
-independientes, aunque comparten $49$ de sus $51$ sujetos de entrenamiento.
+$97.5$ de esa distribución, sin corrección de sesgo. La semilla del remuestreo se fijó en
+$2026$, de modo que dos ejecuciones producían cifras idénticas; como cada cantidad consumía
+el generador en un orden distinto, la referencia para reproducir una cifra concreta era la
+función del verificador que la calculaba. El remuestreo trató los \textit{folds} \loso{} como
+independientes, aunque compartían $49$ de sus $51$ sujetos de entrenamiento.
 
-La aplicación del procedimiento al \dsi{} requiere una precisión adicional. El remuestreo
-se realiza sobre los \textit{folds} y el indicador se recalcula en cada extracción con la
+La aplicación del procedimiento al \dsi{} requirió una precisión adicional. El remuestreo
+se realizó sobre los \textit{folds} y el indicador se recalculó en cada extracción con la
 ecuación~\eqref{eq:dsi} aplicada a las medias, que es la forma en que se reporta; promediar
 el indicador de cada \textit{fold} estimaría una cantidad distinta. En las diferencias
-entre arquitecturas, por su parte, la extracción de participantes es común a las dos
-arquitecturas del par, pues remuestrear cada una por separado destruiría la correlación
-entre ellas e inflaría el intervalo de forma artificial.
+entre arquitecturas, por su parte, la extracción de participantes fue común a las dos
+arquitecturas del par, pues remuestrear cada una por separado habría destruido la correlación
+entre ellas e inflado el intervalo de forma artificial.
 
 Con tres semillas se añade un remuestreo jerárquico. En cada una de las $B = 10\,000$ repeticiones
 se extraen con reemplazo $54$ participantes, dentro de cada uno se extraen con reemplazo sus tres
@@ -653,7 +693,7 @@ se modelan como factor anidado; nunca se tratan como réplicas independientes. E
 de una variante es la diferencia por sujeto entre la variante y su referencia de la misma
 semilla. Para cada contraste se informa la media y la mediana de la diferencia, el
 intervalo al $95$\,\% por remuestreo de sujetos (percentiles, $B = 10\,000$, con un
-generador \texttt{numpy.random.default\_rng(2026)} nuevo para cada contraste), la prueba de
+generador aleatorio nuevo con semilla 2026 para cada contraste), la prueba de
 Wilcoxon bilateral con reparto de las diferencias nulas, el tamaño de efecto $r$ y el número
 de sujetos que mejoran y empeoran, como en los contrastes entre arquitecturas descritos arriba. Dado que kappa
 es una transformación lineal de la exactitud, se contrasta la exactitud.
@@ -678,7 +718,7 @@ cada familia, definida antes de calcular los contrastes de las variantes y de la
 
 Como lectura secundaria declarada se aplicó Holm sobre los $22$ contrastes de las
 ablaciones a la vez y sobre los $8$ de \loso{} con alineamiento y con reflexión a la vez. Como
-análisis de sensibilidad, se repiten las familias de alineamiento, reflexión y las
+análisis de sensibilidad, se repitieron las familias de alineamiento, reflexión y las
 ablaciones de LaBraM y EEGMamba con la referencia sustituida por la media por sujeto de las
 semillas $2027$ y $2028$ de la base, entrenadas con recorte; para \eegnet{} y el Conformer en
 intra-sujeto no existe esa referencia, porque sus semillas $2027$ y $2028$ se entrenaron sin
@@ -694,7 +734,7 @@ arquitecturas se calcula la diferencia media por semilla (emparejando semillas p
 la desviación típica de esos tres valores, con la salvedad de que tres valores dan dos
 grados de libertad. Además, el intervalo de la diferencia de las medias de tres semillas
 se obtiene con el remuestreo jerárquico descrito en la sección~\ref{sec:bootstrap}, con un
-generador \texttt{default\_rng(2026)} nuevo por contraste. El mismo procedimiento, con los \textit{folds} \loso{}
+generador aleatorio nuevo con semilla 2026 por contraste. El mismo procedimiento, con los \textit{folds} \loso{}
 como unidad en el \dsi{} y con los sujetos apartados y los de WBCIC-SHU como unidades del
 \idp{}, da los intervalos jerárquicos de ambos índices.
 
@@ -702,11 +742,11 @@ como unidad en el \dsi{} y con los sujetos apartados y los de WBCIC-SHU como uni
 \subsection{Criterios adicionales al desempeño}
 \label{sec:criterios-adicionales}
 
-\textbf{Costo computacional.} Se registraron parámetros, operaciones de punto flotante (FLOP) por ensayo con \texttt{torch.utils.flop\_counter}, latencia mediana y percentil 95 en unidad central de procesamiento (CPU) y CUDA con lotes de $1$ y $64$, memoria pico CUDA con lote $64$ y tamaño del punto de control. El contador cubre solo operaciones compatibles. El costo de entrenamiento se calculó como suma de tiempos registrados por ejecución, no como tiempo de pared (\texttt{scripts/informe\_costo.py}); las mediciones de inferencia de EEGMamba no estuvieron disponibles por su dependencia de \texttt{mamba\_ssm}.
+\textbf{Costo computacional.} Se registraron parámetros, operaciones de punto flotante (FLOP) por ensayo con el contador de operaciones de PyTorch, latencia mediana y percentil 95 en unidad central de procesamiento (CPU) y CUDA con lotes de $1$ y $64$, memoria pico CUDA con lote $64$ y tamaño del punto de control. El contador cubre solo operaciones compatibles. El costo de entrenamiento se calculó como suma de tiempos registrados por ejecución, no como tiempo de pared; las mediciones de inferencia de EEGMamba no estuvieron disponibles por su dependencia de una biblioteca de modelos de espacio de estados.
 
-\textbf{Estabilidad entre semillas.} A partir de las exactitudes por sujeto en intra-sujeto y \loso{}, se calculó la desviación estándar entre medias por semilla, la media de tau de Kendall entre rankings de sujetos y el porcentaje de sujetos con signo consistente de la diferencia frente a \eegnet{} (\texttt{scripts/informe\_estabilidad.py}). Se examinaron las tres semillas y, por separado, $2027$ y $2028$, teniendo en cuenta los cambios de régimen documentados.
+\textbf{Estabilidad entre semillas.} A partir de las exactitudes por sujeto en intra-sujeto y \loso{}, se calculó la desviación estándar entre medias por semilla, la media de tau de Kendall entre rankings de sujetos y el porcentaje de sujetos con signo consistente de la diferencia frente a \eegnet{}. Se examinaron las tres semillas y, por separado, $2027$ y $2028$, teniendo en cuenta los cambios de régimen documentados.
 
-\textbf{Robustez a perturbaciones.} Con los pesos del protocolo $44$ más $10$ se evaluaron los diez sujetos apartados ante ruido gaussiano según relación señal-ruido (SNR), interferencia de red de $60$ Hz, anulación de canales, escala de amplitud y desplazamiento de ventana. Se emplearon cinco sorteos para condiciones aleatorias; escala y desplazamiento son deterministas. Las perturbaciones precedieron la normalización con estadísticas de origen y se calcularon intervalos de confianza por remuestreo de sujetos (\texttt{scripts/informe\_robustez.py}).
+\textbf{Robustez a perturbaciones.} Con los pesos del protocolo $44$ más $10$ se evaluaron los diez sujetos apartados ante ruido gaussiano según relación señal-ruido (SNR), interferencia de red de $60$ Hz, anulación de canales, escala de amplitud y desplazamiento de ventana. Se emplearon cinco sorteos para condiciones aleatorias; escala y desplazamiento son deterministas. Las perturbaciones precedieron la normalización de origen y se calcularon intervalos de confianza por remuestreo de sujetos.
 
 \textbf{Interpretabilidad.} Se representaron los filtros espaciales de \eegnet{} en topomapas y se calculó la saliencia como gradiente absoluto del logit de la clase real respecto a la entrada normalizada, promediado en tiempo y ensayos por clase. Para la saliencia $S$ se definieron los índices de lateralización de la ecuación~\eqref{eq:lateralizacion}:
 \begin{equation}
@@ -714,9 +754,9 @@ como unidad en el \dsi{} y con los sujetos apartados y los de WBCIC-SHU como uni
 L_{C3,C4}=\frac{S_{C4}-S_{C3}}{S_{C4}+S_{C3}},\qquad
 L_{\mathrm{vec}}=\frac{\overline S_{\mathrm{der}}-\overline S_{\mathrm{izq}}}{\overline S_{\mathrm{der}}+\overline S_{\mathrm{izq}}},
 \end{equation}
-donde las medias izquierda y derecha comprenden FC3/C3/CP3 y FC4/C4/CP4, respectivamente (\texttt{scripts/informe\_interpretabilidad.py}).
+donde las medias izquierda y derecha comprenden FC3/C3/CP3 y FC4/C4/CP4, respectivamente.
 
-Robustez e interpretabilidad se limitaron a los diez apartados y una semilla de entrenamiento ($2026$); EEGMamba quedó fuera de ambos análisis porque \texttt{mamba\_ssm} no estaba disponible en el entorno de inferencia Windows. La eficiencia de datos se examinó mediante la calibración con pocos ensayos de la sección~\ref{sec:metodo-fewshot}.
+Robustez e interpretabilidad se evaluaron para las cuatro arquitecturas y se limitaron a los diez apartados y una semilla de entrenamiento ($2026$). La eficiencia de datos se examinó mediante la calibración con pocos ensayos de la sección~\ref{sec:metodo-fewshot}.
 
 \textbf{Regla de decisión.} Entre arquitecturas equivalentes tanto en exactitud \loso{} como en degradación, según TOST con margen $\pm 0.03$ y la prueba bayesiana con $P(\text{equivalentes})\geq 0.95$, se prefirió la de menor costo computacional. Esta regla se fijó después del primer análisis de desempeño, a pedido de la dirección, y no antes de las ejecuciones.
 
@@ -737,7 +777,7 @@ se ajusten exclusivamente sobre el conjunto de entrenamiento reducido.
 \label{sec:cota-confusor}
 
 Para acotar cuánto del cambio entre la semilla $2026$ y las semillas $2027$ y $2028$ puede
-deberse al régimen y no al azar, se calcula para cada sujeto $d_{\mathrm{cruce}} =
+deberse al régimen y no al azar, se calculó para cada sujeto $d_{\mathrm{cruce}} =
 \mathrm{exac}(2026) - \tfrac12\bigl(\mathrm{exac}(2027) + \mathrm{exac}(2028)\bigr)$, con la
 exactitud media del sujeto en cada semilla, y $d_{\mathrm{intra}} = \mathrm{exac}(2027) -
 \mathrm{exac}(2028)$. Si el régimen no importara y el ruido de semilla tuviera la misma

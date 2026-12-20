@@ -118,7 +118,7 @@ Frente a LaBraM, el intervalo fue $[+0.030,\ +0.048]$. La separación se mantuvo
 
 En el protocolo intra-sujeto el Conformer difirió de \eegnet{} y de LaBraM con efectos grande y mediano
 ($r = 0.59$ y $0.44$) y ningún contraste cumplió la equivalencia, con la salvedad de la
-subsección~\ref{sec:seleccion-intra}. EEGMamba se incluyó en esos contrastes con la cabeza \texttt{flatten},
+subsección~\ref{sec:seleccion-intra}. EEGMamba se incluyó en esos contrastes con la cabeza de clasificación con aplanamiento,
 con la que alcanzó $0.571$, frente a una exactitud próxima al azar con la cabeza de promediado global
 ($0.519$, semilla 2026); queda por debajo de las otras tres y es la más afectada por la selección del
 modelo.
@@ -151,6 +151,8 @@ EEGMamba & 85.6\,\% & 88.6\,\% & 86.3\,\% & 46.3\,\% & 46.3\,\% & 40.7\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+La tabla~\ref{tab:seleccion-exactitud} compara la exactitud según la época del modelo conservado.
 
 \begin{table}[H]
 \centering

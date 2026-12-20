@@ -4,7 +4,7 @@
 El objetivo general fue «Evaluar el desempeño de generalización de máquinas de aprendizaje profundo
 frente al fenómeno de cambio de dominio en sistemas BCI multiusuario de
 imaginación motora, mediante un protocolo de validación inter-sujeto que
-permita la identificación de la arquitectura con mayor robustez». La evaluación permitió
+permita la identificación de la arquitectura con mayor robustez.». La evaluación permitió
 caracterizar la degradación entre participantes y entre protocolos de adquisición, pero no identificar
 una arquitectura de mayor robustez en todos los criterios. La elección dependió de la métrica,
 el protocolo y las condiciones de evaluación.
@@ -24,8 +24,7 @@ el protocolo y las condiciones de evaluación.
   para evitar una decisión previa ajustada a los datos (capítulo~\ref{cap:metodologia-datos}).
   Las bandas se evaluaron como ablación: en el protocolo intra-sujeto, sobre $54$ participantes
   y con la semilla $2026$, la banda $\mu+\beta$ se asoció con $+0.0781$ de exactitud en el
-  Conformer frente a su base. El contraste está condicionado al régimen de entrenamiento y
-  las subbandas no se evaluaron en LaBraM ni EEGMamba
+  Conformer frente a su base. El contraste quedó condicionado al régimen de entrenamiento. La banda conjunta también se evaluó en \eegnet{}, LaBraM y EEGMamba. Las asociaciones difirieron entre arquitecturas y no establecieron un efecto causal. En \eegnet{}, los filtros de respuesta finita al impulso (FIR) y respuesta infinita al impulso (IIR) respaldaron la equivalencia para $\mu$ y $\mu+\beta$, pero no para $\beta$
   (sección~\ref{sec:ablaciones-f4}).
 
   \item \textbf{Arquitecturas (objetivo~\ref{oe:3}).} Se implementaron y configuraron
@@ -38,14 +37,14 @@ el protocolo y las condiciones de evaluación.
   optimización (sección~\ref{sec:semillas-por-arq}).
 
   \item \textbf{Evaluación comparativa (objetivo~\ref{oe:4}).} Se comparó la generalización
-  inter-sujeto mediante exactitud y un indicador de degradación. El indicador de cambio de
-  dominio propuesto (\dsi{}) comparó participantes vistos y no vistos con los mismos pesos,
+  inter-sujeto mediante exactitud y un indicador de degradación. Cinco particiones cubrieron los $54$ participantes. Se observó variación del \idp{} entre particiones, y EEGMamba conservó el menor valor puntual. El contraste exploratorio de esas particiones no confirmó conjuntamente la equivalencia de todos los pares para la caída entre destinos. Este contraste no sustituyó la regla basada en \loso{}. El indicador de cambio de
+  dominio propuesto (\dsi{}) comparó personas vistas y personas nuevas con los mismos pesos,
   separando esa diferencia del volumen de entrenamiento. En \loso{}, con $54$ particiones
   de \openbmi{} y la media de tres semillas, fue de $+0.026$ a $+0.052$; solo LaBraM presentó
   degradación significativa tras Holm (sección~\ref{sec:dsi-resultados}). La regla aplicada,
   fijada después del primer análisis, prefirió el menor costo entre arquitecturas equivalentes
   en desempeño y degradación. Para exactitud \loso{}, sobre $54$ participantes y la media de
-  tres semillas, la prueba bayesiana y TOST con Holm respaldaron la equivalencia por pares de
+  tres semillas, la prueba bayesiana y el procedimiento de dos pruebas unilaterales (TOST) con Holm respaldaron la equivalencia por pares de
   \eegnet{}, Conformer y LaBraM dentro del margen de $\pm 0.03$. Para degradación, con las
   mismas condiciones, ambas pruebas respaldaron la equivalencia de los seis pares; entre
   \eegnet{} y LaBraM, la diferencia media fue $-0.021$ y el intervalo bootstrap del
@@ -67,19 +66,18 @@ $10$ participantes apartados del origen; la diferencia entre esa caída y la atr
 cambio de persona no fue significativa (sección~\ref{sec:descomposicion}).
 
 La contribución principal consistió en distinguir la evaluación entre personas del cambio de
-protocolo de adquisición y en proponer el \dsi{} para comparar sujetos vistos y no vistos
+protocolo de adquisición y en proponer el \dsi{} para comparar personas vistas y personas nuevas
 sin cambiar los pesos. El repositorio documenta el código y los procedimientos de evaluación
 \cite{ayala2026repo}. La comparación común permitió reconocer ventajas relativas: la
 equivalencia práctica en exactitud y degradación y el menor costo favorecieron a \eegnet{}
 bajo la regla aplicada, fijada después del primer análisis para el conjunto principal y los
-regímenes evaluados, mientras otros criterios de robustez favorecieron a otras arquitecturas
-(sección~\ref{sec:aplicacion-robustez}). Las dificultades de interpretación incluyeron la
+regímenes evaluados. EEGMamba presentó el menor indicador puntual de cambio de protocolo. En la evaluación descriptiva de perturbaciones, la mayor caída de EEGMamba correspondió a la anulación de canales (tabla~\ref{tab:perturbaciones}; sección~\ref{sec:resultados-prueba4}). Las dificultades de interpretación incluyeron la
 selección temprana del modelo intra-sujeto, los cambios de régimen entre semillas y la
-precisión limitada de una sola partición de sujetos apartados. Las ablaciones se limitaron
-a una semilla y el cambio de protocolo agrupó varios factores de adquisición, por lo que sus
+incertidumbre de la partición original de sujetos apartados y el número limitado de grupos en la extensión a cinco particiones. Las ablaciones se limitaron
+a una semilla. El cambio de protocolo agrupó varios factores de adquisición, por lo que sus
 causas individuales no quedaron establecidas (sección~\ref{sec:limitaciones}).
 
-Respecto del anteproyecto, la comparación se concretó con \openbmi{} como conjunto principal,
+Respecto del planteamiento inicial, la comparación se concretó con \openbmi{} como conjunto principal,
 WBCIC-SHU como validación externa y \eegnet{} como línea base adicional. El Conformer se
 evaluó sin adaptación de dominio como componente principal; Conformer y EEGMamba se
 entrenaron desde cero y LaBraM Base mediante ajuste fino completo. Se añadieron alineamiento
